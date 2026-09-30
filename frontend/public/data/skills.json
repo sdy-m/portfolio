@@ -1,0 +1,64 @@
+[
+  {
+    "category": "Frontend",
+    "description": "Building modern, responsive, and cross-platform user interfaces.",
+    "skills": [
+      { "name": "Angular", "highlight": true },
+      { "name": "TypeScript", "highlight": true },
+      { "name": "JavaScript", "highlight": true },
+      { "name": "HTML5 & CSS3", "highlight": false },
+      { "name": "Bootstrap 5", "highlight": true },
+      { "name": "Vue.js", "highlight": false },
+      { "name": "Ionic (Mobile)", "highlight": false },
+      { "name": "Thymeleaf", "highlight": false },
+      { "name": "jQuery", "highlight": false }
+    ]
+  },
+  {
+    "category": "Backend",
+    "description": "Enterprise server architecture, robust RESTful APIs, and business workflows.",
+    "skills": [
+      { "name": "Java (Java 21 / 17)", "highlight": true },
+      { "name": "Spring Framework", "highlight": true },
+      { "name": "Spring Boot", "highlight": true },
+      { "name": "RESTful Web APIs", "highlight": true },
+      { "name": "PHP & Laravel", "highlight": false },
+      { "name": "CakePHP", "highlight": false },
+      { "name": "Spring Data JPA / Hibernate", "highlight": true }
+    ]
+  },
+  {
+    "category": "Database",
+    "description": "Relational schema modeling, query optimization, and data persistence.",
+    "skills": [
+      { "name": "MySQL", "highlight": true },
+      { "name": "MariaDB", "highlight": false },
+      { "name": "SQL Query Optimization", "highlight": true },
+      { "name": "Flyway Migrations", "highlight": false }
+    ]
+  },
+  {
+    "category": "Tools & Environment",
+    "description": "Development workflows, version control, build tools, and OS environments.",
+    "skills": [
+      { "name": "Git & GitHub", "highlight": true },
+      { "name": "VS Code", "highlight": true },
+      { "name": "Eclipse IDE", "highlight": false },
+      { "name": "Linux (Ubuntu)", "highlight": true },
+      { "name": "Maven", "highlight": true },
+      { "name": "HeidiSQL", "highlight": false },
+      { "name": "JasperReports", "highlight": false }
+    ]
+  },
+  {
+    "category": "Cloud & Integration",
+    "description": "Third-party SDK integration, cloud services, and software delivery.",
+    "skills": [
+      { "name": "REST Architecture", "highlight": true },
+      { "name": "AWS Services", "highlight": false },
+      { "name": "Agora Web SDK (Video/Audio)", "highlight": false },
+      { "name": "API Testing & Integration", "highlight": true },
+      { "name": "CI/CD & Docker", "highlight": false }
+    ]
+  }
+]

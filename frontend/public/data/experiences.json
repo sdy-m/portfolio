@@ -1,0 +1,77 @@
+[
+  {
+    "id": "exp-bestinet",
+    "company": "Bestinet Sdn Bhd",
+    "position": "Software Developer",
+    "period": "Oct 2019 – Present",
+    "location": "Cyberjaya, Malaysia",
+    "responsibilities": [
+      "Engineered and maintained national-scale web applications leveraging Spring Framework (v4.3), Java, Angular, Thymeleaf, and MySQL.",
+      "Engineered the Work Permit Module for the Maldives Integrated Foreign Placement System (MiFPS), digitalizing national foreign workforce administration, employer permit workflows, and compliance tracking for the Government of Maldives.",
+      "Developed Travellers Advance Health Screening System (TAHSS), enabling international travelers and border health authorities to process pre-departure COVID-19 screening clearances and multi-modal verification across air, land, and sea entry points.",
+      "Built the eCovid19 Home Monitoring Assessment module for the Ministry of Health Malaysia (MOH/KKM) to support nationwide pandemic response and patient self-evaluations.",
+      "Implemented the FWCMS eComplaint module within the Foreign Worker Centralized Management System, automating grievance forwarding to authorized government agencies and accredited NGOs.",
+      "Built 'MyMedium' collaborative web conferencing and donation management platform integrating AWS infrastructure and Agora Web SDK.",
+      "Collaborated closely with backend developers on API contract testing, data validation, and seamless integration between RESTful services and frontend interfaces."
+    ],
+    "technologies": [
+      "Spring Framework",
+      "Java",
+      "Angular",
+      "MySQL",
+      "Thymeleaf",
+      "jQuery",
+      "AWS",
+      "Agora Web SDK",
+      "RESTful APIs"
+    ]
+  },
+  {
+    "id": "exp-ingeniworks",
+    "company": "Ingeniworks Sdn Bhd",
+    "position": "PHP / Full-Stack Programmer",
+    "period": "Feb 2014 – Oct 2019",
+    "location": "Cyberjaya, Malaysia",
+    "responsibilities": [
+      "Architected, enhanced, and maintained full-stack web applications and RESTful APIs across Linux (Ubuntu) server environments utilizing Laravel and CakePHP.",
+      "Developed 'Dashboard Komuniti Pusat Internet', building frontend, backend, admin portals, and RESTful APIs facilitating digital communication across rural community centers.",
+      "Engineered the Disaster Management System module and RESTful APIs for the Security and Integrated Flood Operation Network (S.A.I.F.O.N) Web Admin.",
+      "Maintained nationwide Site Survey System and custom reporting modules for Telekom Malaysia (TM) and MCMC integrating JasperReports.",
+      "Engineered 'OnBIT' commercial management suite (Laravel, Vue.js, MariaDB) providing business owners with reseller, inventory, and stock control tools.",
+      "Designed relational database schemas and optimized complex SQL queries across MySQL and MariaDB to ensure high availability and data integrity."
+    ],
+    "technologies": [
+      "PHP",
+      "Laravel",
+      "CakePHP",
+      "AngularJS",
+      "Vue.js",
+      "MySQL",
+      "MariaDB",
+      "Linux",
+      "JasperReports",
+      "RESTful APIs"
+    ]
+  },
+  {
+    "id": "exp-upm",
+    "company": "Universiti Putra Malaysia (UPM)",
+    "position": "Freelance Full-Stack Developer",
+    "period": "Freelance Project",
+    "location": "Remote / Selangor, Malaysia",
+    "responsibilities": [
+      "Engineered 'MyNutriKidney App', an end-to-end digital health solution comprising a responsive administrative web portal and mobile application for chronic kidney disease (CKD) patients.",
+      "Developed cross-platform mobile client with Ionic 5 and Angular 7, providing patients with personalized renal diet tracking calibrated to their specific kidney disease stages.",
+      "Implemented robust backend services and RESTful APIs using Laravel and MySQL for clinical data synchronization and dietary calculations."
+    ],
+    "technologies": [
+      "Angular",
+      "Ionic 5",
+      "Laravel",
+      "PHP",
+      "MySQL",
+      "Mobile App Development",
+      "RESTful APIs"
+    ]
+  }
+]

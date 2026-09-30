@@ -1,0 +1,136 @@
+<div class="py-5">
+  <div class="container">
+    <!-- Header -->
+    <div class="mb-5 pb-3 border-bottom text-center col-lg-8 mx-auto">
+      <h1 class="section-title display-5 mb-2">Get in Touch</h1>
+      <p class="section-subtitle mb-0">Have a question or interested in working together? Leave a message below.</p>
+    </div>
+
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="custom-card p-4 p-md-5">
+          @if (successMessage()) {
+            <div class="alert alert-success d-flex align-items-center gap-3 p-4 mb-4 rounded-3 border-success" role="alert">
+              <i class="bi bi-check-circle-fill fs-3 text-success"></i>
+              <div>
+                <h5 class="alert-heading fw-bold mb-1">Message Sent!</h5>
+                <p class="mb-0 small">{{ successMessage() }}</p>
+              </div>
+            </div>
+          }
+
+          @if (errorMessage()) {
+            <div class="alert alert-danger d-flex align-items-center gap-3 p-4 mb-4 rounded-3 border-danger" role="alert">
+              <i class="bi bi-exclamation-triangle-fill fs-3 text-danger"></i>
+              <div>
+                <h5 class="alert-heading fw-bold mb-1">Submission Failed</h5>
+                <p class="mb-0 small">{{ errorMessage() }}</p>
+              </div>
+            </div>
+          }
+
+          <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" novalidate>
+            <div class="row g-3">
+              <!-- Name Field -->
+              <div class="col-md-6">
+                <label for="name" class="form-label fw-semibold small text-dark">
+                  Your Name <span class="text-danger">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="name"
+                  formControlName="name"
+                  class="form-control"
+                  [class.is-invalid]="isFieldInvalid('name')"
+                  placeholder="e.g. Jane Doe"
+                />
+                @if (isFieldInvalid('name')) {
+                  <div class="invalid-feedback">
+                    Please provide your name (at least 2 characters).
+                  </div>
+                }
+              </div>
+
+              <!-- Email Field -->
+              <div class="col-md-6">
+                <label for="email" class="form-label fw-semibold small text-dark">
+                  Email Address <span class="text-danger">*</span>
+                </label>
+                <input
+                  type="email"
+                  id="email"
+                  formControlName="email"
+                  class="form-control"
+                  [class.is-invalid]="isFieldInvalid('email')"
+                  placeholder="name@example.com"
+                />
+                @if (isFieldInvalid('email')) {
+                  <div class="invalid-feedback">
+                    Please enter a valid email address.
+                  </div>
+                }
+              </div>
+
+              <!-- Subject Field -->
+              <div class="col-12">
+                <label for="subject" class="form-label fw-semibold small text-dark">
+                  Subject <span class="text-danger">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="subject"
+                  formControlName="subject"
+                  class="form-control"
+                  [class.is-invalid]="isFieldInvalid('subject')"
+                  placeholder="e.g. Job Opportunity / Full-Stack Project Inquiry"
+                />
+                @if (isFieldInvalid('subject')) {
+                  <div class="invalid-feedback">
+                    Subject is required (at least 3 characters).
+                  </div>
+                }
+              </div>
+
+              <!-- Message Field -->
+              <div class="col-12">
+                <label for="message" class="form-label fw-semibold small text-dark">
+                  Message <span class="text-danger">*</span>
+                </label>
+                <textarea
+                  id="message"
+                  formControlName="message"
+                  rows="5"
+                  class="form-control"
+                  [class.is-invalid]="isFieldInvalid('message')"
+                  placeholder="Write your message here..."
+                ></textarea>
+                @if (isFieldInvalid('message')) {
+                  <div class="invalid-feedback">
+                    Message must be at least 10 characters long.
+                  </div>
+                }
+              </div>
+
+              <!-- Submit Button -->
+              <div class="col-12 mt-4">
+                <button
+                  type="submit"
+                  class="btn btn-primary btn-lg w-100 rounded-3 shadow-sm d-flex align-items-center justify-content-center gap-2"
+                  [disabled]="isSubmitting()"
+                >
+                  @if (isSubmitting()) {
+                    <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                    <span>Sending Message...</span>
+                  } @else {
+                    <i class="bi bi-send-fill"></i>
+                    <span>Send Message</span>
+                  }
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

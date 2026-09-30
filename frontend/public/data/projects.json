@@ -1,0 +1,80 @@
+[
+  {
+    "id": "1",
+    "slug": "developer-portfolio",
+    "title": "Developer Portfolio (This Project)",
+    "subtitle": "Full-Stack Portfolio Application with Clean Architecture",
+    "shortDescription": "A professional developer portfolio demonstrating full-stack engineering practices with Angular 22, Spring Boot 3, MySQL 8, and Flyway database migrations.",
+    "featured": true,
+    "overview": "Rather than being just a static resume page, this portfolio is itself an architectural demonstration of a production-ready web application. It features modern Angular standalone architecture on the frontend, decoupled API contracts, and an upcoming Spring Boot backend backed by MySQL with Flyway versioning. It highlights real technical decisions, clean code structure, and responsive design.",
+    "technologyStack": [
+      "Angular 22",
+      "TypeScript",
+      "Bootstrap 5",
+      "RxJS",
+      "HTML5 / CSS3",
+      "Java 21",
+      "Spring Boot 3",
+      "Spring Data JPA",
+      "MySQL 8",
+      "Flyway",
+      "OpenAPI / Swagger"
+    ],
+    "architecture": {
+      "summary": "Decoupled full-stack architecture separating presentation, business logic, and relational persistence.",
+      "layers": [
+        {
+          "layer": "Presentation (Frontend)",
+          "tech": "Angular 22 Standalone Components, Bootstrap 5, RxJS",
+          "details": "Organized into core (services/models), shared (reusable UI widgets), and features (pages). Consumes REST endpoints via dedicated services."
+        },
+        {
+          "layer": "API & Business Logic (Backend)",
+          "tech": "Java 21, Spring Boot 3, Spring Web",
+          "details": "Layered design: Controller -> Service -> Repository -> Database. Uses DTOs, global exception handling, and OpenAPI documentation."
+        },
+        {
+          "layer": "Persistence (Database)",
+          "tech": "MySQL 8, Spring Data JPA, Hibernate, Flyway",
+          "details": "Normalized schema with repeatable, versioned Flyway database migrations."
+        }
+      ]
+    },
+    "mainFeatures": [
+      "Modular Angular architecture following core, shared, and features pattern",
+      "Dynamic data binding backed by typed models and RxJS Observable streams",
+      "Responsive layout optimized for desktop, tablet, and mobile displays",
+      "Dedicated interactive Case Study page explaining technical rationale and architecture",
+      "Interactive contact form with real-time reactive validation and UX submission feedback",
+      "Categorized skills inventory highlighting technical core competencies",
+      "Career timeline with detailed responsibilities and technology tags"
+    ],
+    "technicalChallenges": [
+      {
+        "challenge": "Decoupling the frontend development from the database setup so the UI can be built and tested independently without rework later.",
+        "solution": "Implemented an Angular service layer that returns RxJS Observables populated from static JSON assets matching the exact backend DTO contracts. Swapping to Spring Boot endpoints later requires only updating the API URL base."
+      },
+      {
+        "challenge": "Maintaining clean code organization without boilerplate across expanding features.",
+        "solution": "Adopted Angular 22's standalone components and modern control flow (@if, @for), eliminating legacy NgModules while enforcing a strict core/shared/features folder hierarchy."
+      },
+      {
+        "challenge": "Providing clear, transparent insight to technical interviewers on how the application was built.",
+        "solution": "Designed a deep-dive Project Case Study template covering architecture breakdown, technical decisions, and lessons learned."
+      }
+    ],
+    "technicalDecisions": [
+      "Chose Angular 22 + TypeScript for strong type-safety, robust tooling, and clean component isolation.",
+      "Selected Bootstrap 5 combined with custom CSS design tokens for rapid, accessible, grid-based responsiveness without heavy runtime overhead.",
+      "Architected with RESTful DTO patterns to decouple frontend representations from database entity schemas.",
+      "Used Flyway for database schema evolution to ensure predictable, version-controlled migrations across environments."
+    ],
+    "lessonsLearned": [
+      "Investing in well-defined API contracts early saves significant refactoring time when linking frontend to backend.",
+      "Adopting a clear feature-module structure from day one prevents monolithic service files and keeps code maintainable as projects scale."
+    ],
+    "githubUrl": "https://github.com/your-username/portfolio",
+    "liveDemoUrl": "https://yourportfolio.dev"
+  }
+]
+

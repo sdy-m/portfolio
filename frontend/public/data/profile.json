@@ -1,0 +1,30 @@
+{
+  "name": "Mohamad Sadiy Bin Mohamed",
+  "title": "Software Developer",
+  "tagline": "Java | Spring Framework | Angular | MySQL | REST APIs",
+  "shortIntroduction": "Experienced Software Developer with over a decade of hands-on expertise building enterprise, government-scale, and community web applications. Skilled in modern full-stack development with Java, Spring, Angular, and relational databases.",
+  "about": {
+    "currentRole": "Software Developer at Bestinet Sdn Bhd",
+    "experienceYears": "10+",
+    "bio": "I am a seasoned Software Developer with over 10 years of professional experience designing, building, and maintaining enterprise web applications and RESTful APIs. At Bestinet Sdn Bhd and previously at Ingeniworks, I have contributed to nationwide and government-critical platforms—including health screening systems for the Ministry of Health Malaysia (eCovid19, TAHSS), foreign workforce placement platforms (MiFPS for the Maldives, FWCMS), and disaster management systems for Telekom Malaysia and MCMC. I specialize in translating complex business requirements into intuitive UI/UX and resilient backend services using Java, Spring, Angular, and MySQL.",
+    "careerDirection": "Deepening enterprise architecture with modern Spring Boot 3, Java 21, and Angular 22, advancing cloud-native and scalable distributed systems.",
+    "currentlyLearning": [
+      "Spring Boot 3 & Java 21 modern LTS capabilities",
+      "Angular 22 standalone architecture & reactive signals",
+      "Cloud containerization with Docker & CI/CD automation",
+      "Database schema versioning with Flyway & performance tuning"
+    ],
+    "goals": [
+      "Architect and deliver resilient, high-impact enterprise software systems",
+      "Apply clean domain-driven architecture and automated testing practices",
+      "Drive seamless collaboration between frontend UI/UX and backend API services"
+    ]
+  },
+  "contact": {
+    "email": "sadiymohd@gmail.com",
+    "location": "Cyberjaya / Selangor, Malaysia (Open to Remote & Hybrid)",
+    "github": "https://github.com",
+    "linkedin": "https://linkedin.com"
+  },
+  "resumeUrl": "data/sample-resume.pdf"
+}
