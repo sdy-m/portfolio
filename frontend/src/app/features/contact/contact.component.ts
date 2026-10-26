@@ -1,12 +1,14 @@
 import { Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { HttpErrorResponse } from '@angular/common/http';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ContactService } from '../../core/services/contact.service';
 
 @Component({
   selector: 'app-contact',
   imports: [CommonModule, ReactiveFormsModule],
-  templateUrl: './contact.component.html'
+  templateUrl: './contact.component.html',
+  styleUrl: './contact.component.css'
 })
 export class ContactComponent {
   private readonly fb = inject(FormBuilder);
@@ -44,11 +46,20 @@ export class ContactComponent {
         this.successMessage.set(res.message);
         this.contactForm.reset();
       },
-      error: (err) => {
+      error: (err: HttpErrorResponse) => {
         this.isSubmitting.set(false);
-        this.errorMessage.set('An error occurred while transmitting your message. Please try again or email directly.');
+        this.errorMessage.set(this.toErrorMessage(err));
       }
     });
   }
-}
 
+  private toErrorMessage(err: HttpErrorResponse): string {
+    if (err.status === 429) {
+      return 'Too many messages sent recently. Please try again later or email directly.';
+    }
+    if (err.status === 400) {
+      return 'Some fields were rejected by the server. Please check your details and try again.';
+    }
+    return 'An error occurred while transmitting your message. Please try again or email directly.';
+  }
+}

@@ -1,0 +1,22 @@
+.narrative-lead {
+  font-size: 1.15rem;
+  line-height: 1.8;
+  color: var(--text-primary);
+}
+
+.section-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  margin-bottom: 0.35rem;
+}
+
+.border-dark-subtle {
+  border-color: var(--border-subtle) !important;
+}
+
+.text-accent {
+  color: var(--accent) !important;
+}
+

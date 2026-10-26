@@ -6,5 +6,6 @@ export interface Experience {
   location: string;
   responsibilities: string[];
   technologies: string[];
+  displayOrder?: number;
 }
 

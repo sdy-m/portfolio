@@ -4,7 +4,7 @@
     "slug": "developer-portfolio",
     "title": "Developer Portfolio (This Project)",
     "subtitle": "Full-Stack Portfolio Application with Clean Architecture",
-    "shortDescription": "A professional developer portfolio demonstrating full-stack engineering practices with Angular 22, Spring Boot 3, MySQL 8, and Flyway database migrations.",
+    "shortDescription": "A professional developer portfolio demonstrating full-stack engineering practices with Angular 22, Spring Boot 4, MySQL 8, and Flyway database migrations.",
     "featured": true,
     "overview": "Rather than being just a static resume page, this portfolio is itself an architectural demonstration of a production-ready web application. It features modern Angular standalone architecture on the frontend, decoupled API contracts, and an upcoming Spring Boot backend backed by MySQL with Flyway versioning. It highlights real technical decisions, clean code structure, and responsive design.",
     "technologyStack": [
@@ -13,8 +13,8 @@
       "Bootstrap 5",
       "RxJS",
       "HTML5 / CSS3",
-      "Java 21",
-      "Spring Boot 3",
+      "Java 25",
+      "Spring Boot 4",
       "Spring Data JPA",
       "MySQL 8",
       "Flyway",
@@ -30,7 +30,7 @@
         },
         {
           "layer": "API & Business Logic (Backend)",
-          "tech": "Java 21, Spring Boot 3, Spring Web",
+          "tech": "Java 25, Spring Boot 4, Spring Web",
           "details": "Layered design: Controller -> Service -> Repository -> Database. Uses DTOs, global exception handling, and OpenAPI documentation."
         },
         {

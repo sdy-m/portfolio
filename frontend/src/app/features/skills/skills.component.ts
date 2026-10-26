@@ -6,7 +6,8 @@ import { SkillCategory } from '../../core/models/skill.model';
 @Component({
   selector: 'app-skills',
   imports: [CommonModule],
-  templateUrl: './skills.component.html'
+  templateUrl: './skills.component.html',
+  styleUrl: './skills.component.css'
 })
 export class SkillsComponent implements OnInit {
   private readonly portfolioService = inject(PortfolioService);
@@ -16,4 +17,3 @@ export class SkillsComponent implements OnInit {
     this.portfolioService.getSkills().subscribe(data => this.skillCategories.set(data));
   }
 }
-

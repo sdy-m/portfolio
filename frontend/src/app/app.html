@@ -1,5 +1,11 @@
 <div class="d-flex flex-column min-vh-100">
   <app-navbar></app-navbar>
+  @if (apiStatus.unavailable()) {
+    <div class="alert alert-subtle-warning rounded-0 mb-0 py-2 text-center small border-start-0 border-end-0" role="alert">
+      <i class="bi bi-exclamation-triangle me-1"></i>
+      Unable to reach the server. Some content may be missing — please try again shortly.
+    </div>
+  }
   <main class="flex-grow-1">
     <router-outlet></router-outlet>
   </main>

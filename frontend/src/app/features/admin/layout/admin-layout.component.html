@@ -1,0 +1,31 @@
+<div class="py-4">
+  <div class="site-container">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4 pb-3 border-bottom border-dark-subtle">
+      <div>
+        <div class="d-flex align-items-center gap-2 mb-1">
+          <span class="tech-badge highlight font-mono">ADMIN WORKSPACE</span>
+          <h1 class="h4 fw-bold text-white mb-0">Dashboard</h1>
+        </div>
+        <p class="text-muted small mb-0 font-mono">Signed in as <strong class="text-accent">{{ auth.username() }}</strong></p>
+      </div>
+      <div class="d-flex gap-2">
+        <a routerLink="/" class="btn btn-surface btn-sm"><i class="bi bi-eye me-1"></i>View site</a>
+        <button type="button" class="btn btn-subtle btn-sm text-danger" (click)="logout()">
+          <i class="bi bi-box-arrow-right me-1"></i>Sign out
+        </button>
+      </div>
+    </div>
+
+    <ul class="nav nav-underline mb-4 flex-wrap gap-2 gap-md-4">
+      @for (section of sections; track section.path) {
+        <li class="nav-item">
+          <a class="nav-link px-2" [routerLink]="section.path" routerLinkActive="active">
+            <i class="bi {{ section.icon }} me-1"></i>{{ section.label }}
+          </a>
+        </li>
+      }
+    </ul>
+
+    <router-outlet></router-outlet>
+  </div>
+</div>

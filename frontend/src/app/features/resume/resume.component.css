@@ -1,16 +1,121 @@
+.section-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  margin-bottom: 0.35rem;
+}
+
+.border-dark-subtle {
+  border-color: var(--border-subtle) !important;
+}
+
+.text-accent {
+  color: var(--accent) !important;
+}
+
+/* On-screen resume tokens */
+.resume-sheet {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.resume-header {
+  border-color: var(--border-subtle) !important;
+}
+
+.resume-name {
+  color: var(--text-primary);
+}
+
+.resume-contact {
+  color: var(--text-muted);
+}
+
+.resume-section-title {
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  border-color: var(--border-subtle) !important;
+}
+
+.resume-heading {
+  color: var(--text-primary);
+}
+
+.resume-subheading {
+  color: var(--text-muted);
+}
+
+.resume-meta {
+  color: var(--text-muted);
+}
+
+.resume-text {
+  color: var(--text-secondary);
+}
+
+.resume-list {
+  color: var(--text-secondary);
+}
+
+/* Print Styles: Paper-friendly, high contrast, ink-saving */
 @media print {
   body * {
     visibility: hidden;
   }
-  #resume-sheet, #resume-sheet * {
+  
+  #resume-sheet,
+  #resume-sheet * {
     visibility: visible;
   }
+  
   #resume-sheet {
     position: absolute;
     left: 0;
     top: 0;
     width: 100%;
+    margin: 0;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #111827 !important;
     border: none !important;
     box-shadow: none !important;
+  }
+
+  .resume-name {
+    color: #111827 !important;
+  }
+
+  .resume-title {
+    color: #0f172a !important;
+  }
+
+  .resume-contact,
+  .resume-subheading,
+  .resume-meta {
+    color: #4b5563 !important;
+  }
+
+  .resume-section-title {
+    color: #111827 !important;
+    border-color: #d1d5db !important;
+  }
+
+  .resume-heading {
+    color: #111827 !important;
+  }
+
+  .resume-text,
+  .resume-list {
+    color: #374151 !important;
+  }
+
+  .resume-header {
+    border-color: #d1d5db !important;
+  }
+
+  .resume-section {
+    page-break-inside: avoid;
   }
 }

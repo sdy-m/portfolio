@@ -5,12 +5,7 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
   selector: 'app-navbar',
   imports: [RouterLink, RouterLinkActive],
   templateUrl: './navbar.component.html',
-  styles: [`
-    .nav-link.active {
-      font-weight: 600;
-      color: var(--primary-color) !important;
-    }
-  `]
+  styleUrl: './navbar.component.css'
 })
 export class NavbarComponent {
   isMenuOpen = signal(false);
@@ -23,4 +18,3 @@ export class NavbarComponent {
     this.isMenuOpen.set(false);
   }
 }
-

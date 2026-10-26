@@ -1,0 +1,33 @@
+.section-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  margin-bottom: 0.35rem;
+}
+
+.border-dark-subtle {
+  border-color: var(--border-subtle) !important;
+}
+
+.text-accent {
+  color: var(--accent) !important;
+}
+
+.featured-border {
+  border-color: rgba(228, 242, 34, 0.25);
+}
+
+.layer-item {
+  border-left: 2px solid var(--accent);
+}
+
+.highlight-dot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  margin-right: 2px;
+}
+

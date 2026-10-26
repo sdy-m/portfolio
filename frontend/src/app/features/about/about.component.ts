@@ -7,7 +7,8 @@ import { Profile } from '../../core/models/profile.model';
 @Component({
   selector: 'app-about',
   imports: [CommonModule, RouterLink],
-  templateUrl: './about.component.html'
+  templateUrl: './about.component.html',
+  styleUrl: './about.component.css'
 })
 export class AboutComponent implements OnInit {
   private readonly portfolioService = inject(PortfolioService);

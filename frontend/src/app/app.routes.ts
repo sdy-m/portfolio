@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { authGuard } from './core/guards/auth.guard';
 
 export const routes: Routes = [
   {
@@ -40,6 +41,44 @@ export const routes: Routes = [
     path: 'contact',
     loadComponent: () => import('./features/contact/contact.component').then(m => m.ContactComponent),
     title: 'Contact | Developer Portfolio'
+  },
+  {
+    path: 'admin/login',
+    loadComponent: () => import('./features/admin/login/admin-login.component').then(m => m.AdminLoginComponent),
+    title: 'Admin Login | Developer Portfolio'
+  },
+  {
+    path: 'admin',
+    canActivate: [authGuard],
+    loadComponent: () => import('./features/admin/layout/admin-layout.component').then(m => m.AdminLayoutComponent),
+    children: [
+      { path: '', pathMatch: 'full', redirectTo: 'messages' },
+      {
+        path: 'messages',
+        loadComponent: () => import('./features/admin/messages/admin-messages.component').then(m => m.AdminMessagesComponent),
+        title: 'Messages | Admin'
+      },
+      {
+        path: 'projects',
+        loadComponent: () => import('./features/admin/projects/admin-projects.component').then(m => m.AdminProjectsComponent),
+        title: 'Projects | Admin'
+      },
+      {
+        path: 'experiences',
+        loadComponent: () => import('./features/admin/experiences/admin-experiences.component').then(m => m.AdminExperiencesComponent),
+        title: 'Experience | Admin'
+      },
+      {
+        path: 'skills',
+        loadComponent: () => import('./features/admin/skills/admin-skills.component').then(m => m.AdminSkillsComponent),
+        title: 'Skills | Admin'
+      },
+      {
+        path: 'profile',
+        loadComponent: () => import('./features/admin/profile/admin-profile.component').then(m => m.AdminProfileComponent),
+        title: 'Profile | Admin'
+      }
+    ]
   },
   {
     path: '**',

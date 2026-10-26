@@ -1,17 +1,23 @@
-<footer class="mt-auto py-4 bg-white border-top">
-  <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
-    <div class="text-muted small">
-      &copy; {{ currentYear }} Mohamad Sadiy. Professional Developer Portfolio.
+<footer class="site-footer mt-auto py-4">
+  <div class="site-container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+    <div class="footer-meta text-muted small d-flex align-items-center gap-2">
+      <span class="font-mono text-muted">&copy; {{ currentYear }}</span>
+      <span class="text-white-50">Mohamad Sadiy</span>
+      <span class="bullet-dot">&bull;</span>
+      <span class="text-muted">Technical Workspace</span>
     </div>
-    <div class="d-flex align-items-center gap-3">
-      <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="text-secondary fs-5" aria-label="GitHub">
+    <div class="footer-links d-flex align-items-center gap-3">
+      <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="footer-icon-link" aria-label="GitHub">
         <i class="bi bi-github"></i>
       </a>
-      <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="text-secondary fs-5" aria-label="LinkedIn">
+      <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="footer-icon-link" aria-label="LinkedIn">
         <i class="bi bi-linkedin"></i>
       </a>
-      <a routerLink="/contact" class="text-secondary fs-5" aria-label="Email / Contact">
-        <i class="bi bi-envelope-fill"></i>
+      <a routerLink="/contact" class="footer-icon-link" aria-label="Email / Contact">
+        <i class="bi bi-envelope"></i>
+      </a>
+      <a routerLink="/admin" class="footer-icon-link footer-admin-link" aria-label="Admin sign in" title="Admin Area">
+        <i class="bi bi-shield-lock"></i>
       </a>
     </div>
   </div>

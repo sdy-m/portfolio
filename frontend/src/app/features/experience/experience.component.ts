@@ -7,7 +7,8 @@ import { Experience } from '../../core/models/experience.model';
 @Component({
   selector: 'app-experience',
   imports: [CommonModule, RouterLink],
-  templateUrl: './experience.component.html'
+  templateUrl: './experience.component.html',
+  styleUrl: './experience.component.css'
 })
 export class ExperienceComponent implements OnInit {
   private readonly portfolioService = inject(PortfolioService);
@@ -17,4 +18,3 @@ export class ExperienceComponent implements OnInit {
     this.portfolioService.getExperiences().subscribe(data => this.experiences.set(data));
   }
 }
-

@@ -1,40 +1,47 @@
 <div class="py-5">
-  <div class="container">
+  <div class="site-container">
     <!-- Header -->
-    <div class="mb-5 pb-3 border-bottom">
-      <h1 class="section-title display-5 mb-2">About Me</h1>
+    <div class="mb-5 pb-3 border-bottom border-dark-subtle">
+      <div class="section-label font-mono">01 // NARRATIVE</div>
+      <h1 class="section-title display-6 mb-2">About Me</h1>
       <p class="section-subtitle mb-0">Professional background, engineering philosophy, and career direction</p>
     </div>
 
     <div class="row g-5">
       <!-- Main Narrative -->
       <div class="col-lg-7">
-        <h3 class="h4 fw-bold text-dark mb-3">Professional Introduction</h3>
-        <p class="lead text-muted mb-4">
-          {{ profile()?.about?.bio }}
-        </p>
-
-        <h3 class="h4 fw-bold text-dark mb-3">Career Direction</h3>
-        <p class="text-secondary mb-4">
-          {{ profile()?.about?.careerDirection }}
-        </p>
-
-        <h3 class="h4 fw-bold text-dark mb-3">Personal Development Goals</h3>
-        <div class="d-flex flex-column gap-2 mb-4">
-          @for (goal of profile()?.about?.goals; track goal) {
-            <div class="d-flex align-items-start gap-2">
-              <i class="bi bi-bullseye text-primary mt-1"></i>
-              <span class="text-dark">{{ goal }}</span>
-            </div>
-          }
+        <div class="narrative-section mb-5">
+          <h2 class="h5 fw-semibold text-white mb-3">Professional Introduction</h2>
+          <p class="narrative-lead mb-0">
+            {{ profile()?.about?.bio }}
+          </p>
         </div>
 
-        <div class="mt-4 pt-3 border-top d-flex gap-3">
-          <a routerLink="/experience" class="btn btn-primary">
-            <i class="bi bi-briefcase me-1"></i> View Experience
+        <div class="narrative-section mb-5">
+          <h2 class="h5 fw-semibold text-white mb-3">Career Direction</h2>
+          <p class="text-secondary mb-0">
+            {{ profile()?.about?.careerDirection }}
+          </p>
+        </div>
+
+        <div class="narrative-section mb-5">
+          <h2 class="h5 fw-semibold text-white mb-3">Personal Development Goals</h2>
+          <div class="d-flex flex-column gap-3">
+            @for (goal of profile()?.about?.goals; track goal) {
+              <div class="d-flex align-items-start gap-3 p-3 surface-card">
+                <i class="bi bi-crosshair text-accent mt-1"></i>
+                <span class="text-secondary">{{ goal }}</span>
+              </div>
+            }
+          </div>
+        </div>
+
+        <div class="pt-4 border-top border-dark-subtle d-flex flex-wrap gap-3">
+          <a routerLink="/experience" class="btn btn-accent">
+            <i class="bi bi-briefcase me-2"></i>View Experience
           </a>
-          <a routerLink="/contact" class="btn btn-outline-dark">
-            <i class="bi bi-envelope me-1"></i> Contact Me
+          <a routerLink="/contact" class="btn btn-surface">
+            <i class="bi bi-envelope me-2"></i>Contact Me
           </a>
         </div>
       </div>
@@ -42,26 +49,26 @@
       <!-- Side Cards: Current Focus & Learning -->
       <div class="col-lg-5">
         <!-- Quick Facts Card -->
-        <div class="custom-card p-4 mb-4">
-          <h5 class="fw-bold text-dark mb-3 d-flex align-items-center gap-2">
-            <i class="bi bi-person-badge text-primary"></i> Current Snapshot
-          </h5>
+        <div class="surface-card p-4 mb-4">
+          <h3 class="h6 fw-semibold text-white mb-3 d-flex align-items-center gap-2">
+            <i class="bi bi-cpu text-accent"></i> Engineering Profile
+          </h3>
           <div class="d-flex flex-column gap-3 small">
             <div>
-              <span class="text-muted d-block">Current Role</span>
-              <span class="fw-semibold text-dark">{{ profile()?.about?.currentRole }}</span>
+              <span class="text-muted font-mono d-block mb-1">CURRENT ROLE</span>
+              <span class="text-white fw-medium">{{ profile()?.about?.currentRole }}</span>
             </div>
             <div>
-              <span class="text-muted d-block">Experience</span>
-              <span class="fw-semibold text-dark">{{ profile()?.about?.experienceYears }} in Web Applications</span>
+              <span class="text-muted font-mono d-block mb-1">EXPERIENCE</span>
+              <span class="text-white fw-medium">{{ profile()?.about?.experienceYears }} in Web Applications</span>
             </div>
             <div>
-              <span class="text-muted d-block">Primary Stack</span>
-              <span class="fw-semibold text-dark">Java, Spring Boot, Angular, MySQL</span>
+              <span class="text-muted font-mono d-block mb-1">PRIMARY STACK</span>
+              <span class="text-white fw-medium">Java, Spring Boot, Angular, MySQL</span>
             </div>
             <div>
-              <span class="text-muted d-block">Status</span>
-              <span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1">
+              <span class="text-muted font-mono d-block mb-1">STATUS</span>
+              <span class="tech-badge highlight">
                 Open to Senior / Lead Opportunities
               </span>
             </div>
@@ -69,18 +76,18 @@
         </div>
 
         <!-- What I'm Currently Learning -->
-        <div class="custom-card p-4">
-          <h5 class="fw-bold text-dark mb-3 d-flex align-items-center gap-2">
-            <i class="bi bi-mortarboard-fill text-primary"></i> What I'm Currently Learning
-          </h5>
+        <div class="surface-card p-4">
+          <h3 class="h6 fw-semibold text-white mb-3 d-flex align-items-center gap-2">
+            <i class="bi bi-lightning-charge text-accent"></i> Continuous Learning
+          </h3>
           <p class="text-muted small mb-3">
-            Staying at the forefront of modern engineering practices through continuous upskilling:
+            Refining architecture and adopting modern patterns:
           </p>
           <div class="d-flex flex-column gap-2">
             @for (item of profile()?.about?.currentlyLearning; track item) {
-              <div class="p-2 rounded bg-light border d-flex align-items-center gap-2 small">
-                <i class="bi bi-arrow-right-short text-primary fs-5"></i>
-                <span class="fw-medium text-dark">{{ item }}</span>
+              <div class="p-2 px-3 rounded-2 elevated-card d-flex align-items-center gap-2 small">
+                <i class="bi bi-arrow-right-short text-accent fs-5"></i>
+                <span class="text-secondary fw-medium">{{ item }}</span>
               </div>
             }
           </div>

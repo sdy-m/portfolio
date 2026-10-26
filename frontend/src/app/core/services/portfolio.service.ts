@@ -1,6 +1,7 @@
 import { Injectable, inject } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { Observable, map } from 'rxjs';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { Observable, catchError, of, throwError } from 'rxjs';
+import { environment } from '../../../environments/environment';
 import { Profile } from '../models/profile.model';
 import { Experience } from '../models/experience.model';
 import { SkillCategory } from '../models/skill.model';
@@ -11,30 +12,29 @@ import { Project } from '../models/project.model';
 })
 export class PortfolioService {
   private readonly http = inject(HttpClient);
-
-  // In Phase 1: Reads static JSON from public/data/
-  // In Phase 2: Switch to Spring Boot REST endpoints (e.g., /api/profile, /api/experiences, /api/skills, /api/projects)
-  private readonly dataUrl = 'data';
+  private readonly apiUrl = environment.apiUrl;
 
   getProfile(): Observable<Profile> {
-    return this.http.get<Profile>(`${this.dataUrl}/profile.json`);
+    return this.http.get<Profile>(`${this.apiUrl}/profile`);
   }
 
   getExperiences(): Observable<Experience[]> {
-    return this.http.get<Experience[]>(`${this.dataUrl}/experiences.json`);
+    return this.http.get<Experience[]>(`${this.apiUrl}/experiences`);
   }
 
   getSkills(): Observable<SkillCategory[]> {
-    return this.http.get<SkillCategory[]>(`${this.dataUrl}/skills.json`);
+    return this.http.get<SkillCategory[]>(`${this.apiUrl}/skills`);
   }
 
   getProjects(): Observable<Project[]> {
-    return this.http.get<Project[]>(`${this.dataUrl}/projects.json`);
+    return this.http.get<Project[]>(`${this.apiUrl}/projects`);
   }
 
   getProjectBySlug(slug: string): Observable<Project | undefined> {
-    return this.getProjects().pipe(
-      map(projects => projects.find(p => p.slug === slug))
+    return this.http.get<Project>(`${this.apiUrl}/projects/${encodeURIComponent(slug)}`).pipe(
+      catchError((error: unknown) =>
+        error instanceof HttpErrorResponse && error.status === 404 ? of(undefined) : throwError(() => error)
+      )
     );
   }
 }

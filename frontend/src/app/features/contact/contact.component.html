@@ -1,40 +1,41 @@
 <div class="py-5">
-  <div class="container">
+  <div class="site-container">
     <!-- Header -->
-    <div class="mb-5 pb-3 border-bottom text-center col-lg-8 mx-auto">
-      <h1 class="section-title display-5 mb-2">Get in Touch</h1>
-      <p class="section-subtitle mb-0">Have a question or interested in working together? Leave a message below.</p>
+    <div class="mb-5 pb-3 border-bottom border-dark-subtle text-center col-lg-8 mx-auto">
+      <div class="section-label font-mono">06 // DIRECT TRANSMISSION</div>
+      <h1 class="section-title display-6 mb-2">Get in Touch</h1>
+      <p class="section-subtitle mb-0">Have an inquiry regarding software architecture, technical roles, or project work? Transmit a message below.</p>
     </div>
 
     <div class="row justify-content-center">
       <div class="col-lg-8">
-        <div class="custom-card p-4 p-md-5">
+        <div class="surface-card p-4 p-md-5">
           @if (successMessage()) {
-            <div class="alert alert-success d-flex align-items-center gap-3 p-4 mb-4 rounded-3 border-success" role="alert">
-              <i class="bi bi-check-circle-fill fs-3 text-success"></i>
+            <div class="alert-box-success d-flex align-items-center gap-3 p-4 mb-4 rounded-2" role="alert">
+              <i class="bi bi-check-circle-fill fs-4 text-success"></i>
               <div>
-                <h5 class="alert-heading fw-bold mb-1">Message Sent!</h5>
-                <p class="mb-0 small">{{ successMessage() }}</p>
+                <h5 class="fw-semibold mb-1 text-white">Transmission Successful</h5>
+                <p class="mb-0 text-secondary small">{{ successMessage() }}</p>
               </div>
             </div>
           }
 
           @if (errorMessage()) {
-            <div class="alert alert-danger d-flex align-items-center gap-3 p-4 mb-4 rounded-3 border-danger" role="alert">
-              <i class="bi bi-exclamation-triangle-fill fs-3 text-danger"></i>
+            <div class="alert-box-danger d-flex align-items-center gap-3 p-4 mb-4 rounded-2" role="alert">
+              <i class="bi bi-exclamation-triangle-fill fs-4 text-danger"></i>
               <div>
-                <h5 class="alert-heading fw-bold mb-1">Submission Failed</h5>
-                <p class="mb-0 small">{{ errorMessage() }}</p>
+                <h5 class="fw-semibold mb-1 text-white">Submission Failed</h5>
+                <p class="mb-0 text-secondary small">{{ errorMessage() }}</p>
               </div>
             </div>
           }
 
           <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" novalidate>
-            <div class="row g-3">
+            <div class="row g-4">
               <!-- Name Field -->
               <div class="col-md-6">
-                <label for="name" class="form-label fw-semibold small text-dark">
-                  Your Name <span class="text-danger">*</span>
+                <label for="name" class="form-label font-mono">
+                  YOUR NAME <span class="text-accent">*</span>
                 </label>
                 <input
                   type="text"
@@ -45,7 +46,7 @@
                   placeholder="e.g. Jane Doe"
                 />
                 @if (isFieldInvalid('name')) {
-                  <div class="invalid-feedback">
+                  <div class="invalid-feedback font-mono small">
                     Please provide your name (at least 2 characters).
                   </div>
                 }
@@ -53,8 +54,8 @@
 
               <!-- Email Field -->
               <div class="col-md-6">
-                <label for="email" class="form-label fw-semibold small text-dark">
-                  Email Address <span class="text-danger">*</span>
+                <label for="email" class="form-label font-mono">
+                  EMAIL ADDRESS <span class="text-accent">*</span>
                 </label>
                 <input
                   type="email"
@@ -65,7 +66,7 @@
                   placeholder="name@example.com"
                 />
                 @if (isFieldInvalid('email')) {
-                  <div class="invalid-feedback">
+                  <div class="invalid-feedback font-mono small">
                     Please enter a valid email address.
                   </div>
                 }
@@ -73,8 +74,8 @@
 
               <!-- Subject Field -->
               <div class="col-12">
-                <label for="subject" class="form-label fw-semibold small text-dark">
-                  Subject <span class="text-danger">*</span>
+                <label for="subject" class="form-label font-mono">
+                  SUBJECT <span class="text-accent">*</span>
                 </label>
                 <input
                   type="text"
@@ -82,10 +83,10 @@
                   formControlName="subject"
                   class="form-control"
                   [class.is-invalid]="isFieldInvalid('subject')"
-                  placeholder="e.g. Job Opportunity / Full-Stack Project Inquiry"
+                  placeholder="e.g. Senior Full-Stack Engineering Role"
                 />
                 @if (isFieldInvalid('subject')) {
-                  <div class="invalid-feedback">
+                  <div class="invalid-feedback font-mono small">
                     Subject is required (at least 3 characters).
                   </div>
                 }
@@ -93,8 +94,8 @@
 
               <!-- Message Field -->
               <div class="col-12">
-                <label for="message" class="form-label fw-semibold small text-dark">
-                  Message <span class="text-danger">*</span>
+                <label for="message" class="form-label font-mono">
+                  MESSAGE <span class="text-accent">*</span>
                 </label>
                 <textarea
                   id="message"
@@ -102,10 +103,10 @@
                   rows="5"
                   class="form-control"
                   [class.is-invalid]="isFieldInvalid('message')"
-                  placeholder="Write your message here..."
+                  placeholder="Type your message here..."
                 ></textarea>
                 @if (isFieldInvalid('message')) {
-                  <div class="invalid-feedback">
+                  <div class="invalid-feedback font-mono small">
                     Message must be at least 10 characters long.
                   </div>
                 }
@@ -115,20 +116,26 @@
               <div class="col-12 mt-4">
                 <button
                   type="submit"
-                  class="btn btn-primary btn-lg w-100 rounded-3 shadow-sm d-flex align-items-center justify-content-center gap-2"
+                  class="btn btn-accent btn-lg w-100 d-flex align-items-center justify-content-center gap-2"
                   [disabled]="isSubmitting()"
                 >
                   @if (isSubmitting()) {
                     <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
-                    <span>Sending Message...</span>
+                    <span>Transmitting Message...</span>
                   } @else {
-                    <i class="bi bi-send-fill"></i>
+                    <i class="bi bi-send"></i>
                     <span>Send Message</span>
                   }
                 </button>
               </div>
             </div>
           </form>
+        </div>
+
+        <!-- Direct Contact Footer -->
+        <div class="mt-4 text-center">
+          <span class="text-muted small">Direct inquiries: </span>
+          <a href="mailto:sadiy.dev@gmail.com" class="text-white font-mono small">sadiy.dev&#64;gmail.com</a>
         </div>
       </div>
     </div>

@@ -9,24 +9,7 @@ import { SkillCategory } from '../../core/models/skill.model';
   selector: 'app-resume',
   imports: [CommonModule],
   templateUrl: './resume.component.html',
-  styles: [`
-    @media print {
-      body * {
-        visibility: hidden;
-      }
-      #resume-sheet, #resume-sheet * {
-        visibility: visible;
-      }
-      #resume-sheet {
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100%;
-        border: none !important;
-        box-shadow: none !important;
-      }
-    }
-  `]
+  styleUrl: './resume.component.css'
 })
 export class ResumeComponent implements OnInit {
   private readonly portfolioService = inject(PortfolioService);
@@ -49,4 +32,3 @@ export class ResumeComponent implements OnInit {
     window.print();
   }
 }
-

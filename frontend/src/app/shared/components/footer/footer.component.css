@@ -1,0 +1,37 @@
+.site-footer {
+  background-color: var(--bg-surface);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.bullet-dot {
+  color: var(--border-muted);
+}
+
+.footer-icon-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-control);
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid transparent;
+  transition: all 0.15s ease;
+  font-size: 1.05rem;
+}
+
+.footer-icon-link:hover {
+  color: var(--text-primary);
+  background: var(--bg-elevated);
+  border-color: var(--border-subtle);
+}
+
+.footer-admin-link {
+  font-size: 0.95rem;
+}
+
+.footer-admin-link:hover {
+  color: var(--accent);
+}
+

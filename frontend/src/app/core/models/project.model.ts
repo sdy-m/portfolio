@@ -30,5 +30,6 @@ export interface Project {
   lessonsLearned: string[];
   githubUrl: string;
   liveDemoUrl: string;
+  displayOrder?: number;
 }
 

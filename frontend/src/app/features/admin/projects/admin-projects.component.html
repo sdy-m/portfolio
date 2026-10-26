@@ -1,0 +1,185 @@
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <h2 class="h5 fw-bold mb-0">Projects</h2>
+  @if (!editing()) {
+    <button type="button" class="btn btn-primary btn-sm" (click)="startCreate()">
+      <i class="bi bi-plus-lg me-1"></i>Add project
+    </button>
+  }
+</div>
+
+@if (notice()) {
+  <div class="alert alert-success small py-2" role="status">{{ notice() }}</div>
+}
+@if (error()) {
+  <div class="alert alert-danger small py-2" role="alert">{{ error() }}</div>
+}
+
+@if (editing()) {
+  <div class="card shadow-sm border-0 rounded-3 mb-4">
+    <div class="card-body p-4">
+      <h3 class="h6 fw-bold mb-3">{{ editing() === 'new' ? 'New project' : 'Edit project' }}</h3>
+      <form [formGroup]="form" (ngSubmit)="save()" novalidate>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label for="pr-title" class="form-label small fw-semibold">Title *</label>
+            <input id="pr-title" class="form-control" formControlName="title" [class.is-invalid]="isInvalid(form.controls.title)" />
+            <div class="invalid-feedback">Title is required (max 255 characters).</div>
+          </div>
+          <div class="col-md-4">
+            <label for="pr-slug" class="form-label small fw-semibold">Slug *</label>
+            <input id="pr-slug" class="form-control" formControlName="slug" placeholder="my-project" [class.is-invalid]="isInvalid(form.controls.slug)" />
+            <div class="invalid-feedback">Lowercase letters, digits and single hyphens only.</div>
+          </div>
+          <div class="col-md-2">
+            <label for="pr-order" class="form-label small fw-semibold">Order</label>
+            <input id="pr-order" type="number" min="0" class="form-control" formControlName="displayOrder" placeholder="auto" />
+          </div>
+          <div class="col-12">
+            <label for="pr-subtitle" class="form-label small fw-semibold">Subtitle</label>
+            <input id="pr-subtitle" class="form-control" formControlName="subtitle" [class.is-invalid]="isInvalid(form.controls.subtitle)" />
+            <div class="invalid-feedback">Subtitle must be at most 255 characters.</div>
+          </div>
+          <div class="col-12">
+            <label for="pr-short" class="form-label small fw-semibold">Short description *</label>
+            <textarea id="pr-short" rows="2" class="form-control" formControlName="shortDescription" [class.is-invalid]="isInvalid(form.controls.shortDescription)"></textarea>
+            <div class="invalid-feedback">Short description is required.</div>
+          </div>
+          <div class="col-12">
+            <label for="pr-overview" class="form-label small fw-semibold">Overview *</label>
+            <textarea id="pr-overview" rows="4" class="form-control" formControlName="overview" [class.is-invalid]="isInvalid(form.controls.overview)"></textarea>
+            <div class="invalid-feedback">Overview is required.</div>
+          </div>
+          <div class="col-md-8">
+            <label for="pr-tech" class="form-label small fw-semibold">Technology stack <span class="text-muted fw-normal">(comma separated)</span></label>
+            <input id="pr-tech" class="form-control" formControlName="technologyStack" placeholder="Angular, Spring Boot, MySQL" />
+          </div>
+          <div class="col-md-4 d-flex align-items-end">
+            <div class="form-check form-switch mb-2">
+              <input id="pr-featured" class="form-check-input" type="checkbox" role="switch" formControlName="featured" />
+              <label for="pr-featured" class="form-check-label small fw-semibold">Featured on home page</label>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <label for="pr-github" class="form-label small fw-semibold">GitHub URL</label>
+            <input id="pr-github" class="form-control" formControlName="githubUrl" [class.is-invalid]="isInvalid(form.controls.githubUrl)" />
+            <div class="invalid-feedback">Enter an http(s) URL.</div>
+          </div>
+          <div class="col-md-6">
+            <label for="pr-live" class="form-label small fw-semibold">Live demo URL</label>
+            <input id="pr-live" class="form-control" formControlName="liveDemoUrl" [class.is-invalid]="isInvalid(form.controls.liveDemoUrl)" />
+            <div class="invalid-feedback">Enter an http(s) URL.</div>
+          </div>
+        </div>
+
+        <hr class="my-4" />
+        <h4 class="h6 fw-bold">Architecture</h4>
+        <div class="mb-3">
+          <label for="pr-arch" class="form-label small fw-semibold">Summary</label>
+          <textarea id="pr-arch" rows="2" class="form-control" formControlName="architectureSummary"></textarea>
+        </div>
+        <div formArrayName="layers" class="d-flex flex-column gap-2 mb-2">
+          @for (layer of layers.controls; track layer; let i = $index) {
+            <div class="border rounded-3 p-3 bg-light" [formGroupName]="i">
+              <div class="row g-2">
+                <div class="col-md-4">
+                  <input class="form-control form-control-sm" formControlName="layer" placeholder="Layer (e.g. Frontend)" [attr.aria-label]="'Layer ' + (i + 1) + ' name'" [class.is-invalid]="isInvalid(layer.get('layer'))" />
+                </div>
+                <div class="col-md-8">
+                  <input class="form-control form-control-sm" formControlName="tech" placeholder="Technology" [attr.aria-label]="'Layer ' + (i + 1) + ' technology'" [class.is-invalid]="isInvalid(layer.get('tech'))" />
+                </div>
+                <div class="col-12">
+                  <textarea rows="2" class="form-control form-control-sm" formControlName="details" placeholder="Details" [attr.aria-label]="'Layer ' + (i + 1) + ' details'" [class.is-invalid]="isInvalid(layer.get('details'))"></textarea>
+                </div>
+              </div>
+              <button type="button" class="btn btn-link btn-sm text-danger px-0 mt-1" (click)="removeLayer(i)">
+                <i class="bi bi-x-lg me-1"></i>Remove layer
+              </button>
+            </div>
+          }
+        </div>
+        <button type="button" class="btn btn-outline-primary btn-sm" (click)="addLayer()">
+          <i class="bi bi-plus-lg me-1"></i>Add layer
+        </button>
+
+        <hr class="my-4" />
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label for="pr-features" class="form-label small fw-semibold">Main features <span class="text-muted fw-normal">(one per line)</span></label>
+            <textarea id="pr-features" rows="5" class="form-control" formControlName="mainFeatures"></textarea>
+          </div>
+          <div class="col-md-6">
+            <label for="pr-decisions" class="form-label small fw-semibold">Technical decisions <span class="text-muted fw-normal">(one per line)</span></label>
+            <textarea id="pr-decisions" rows="5" class="form-control" formControlName="technicalDecisions"></textarea>
+          </div>
+          <div class="col-12">
+            <label for="pr-lessons" class="form-label small fw-semibold">Lessons learned <span class="text-muted fw-normal">(one per line)</span></label>
+            <textarea id="pr-lessons" rows="4" class="form-control" formControlName="lessonsLearned"></textarea>
+          </div>
+        </div>
+
+        <hr class="my-4" />
+        <h4 class="h6 fw-bold">Technical challenges</h4>
+        <div formArrayName="challenges" class="d-flex flex-column gap-2 mb-2">
+          @for (challenge of challenges.controls; track challenge; let i = $index) {
+            <div class="border rounded-3 p-3 bg-light" [formGroupName]="i">
+              <div class="row g-2">
+                <div class="col-md-6">
+                  <textarea rows="2" class="form-control form-control-sm" formControlName="challenge" placeholder="Challenge" [attr.aria-label]="'Challenge ' + (i + 1)" [class.is-invalid]="isInvalid(challenge.get('challenge'))"></textarea>
+                </div>
+                <div class="col-md-6">
+                  <textarea rows="2" class="form-control form-control-sm" formControlName="solution" placeholder="Solution" [attr.aria-label]="'Solution ' + (i + 1)" [class.is-invalid]="isInvalid(challenge.get('solution'))"></textarea>
+                </div>
+              </div>
+              <button type="button" class="btn btn-link btn-sm text-danger px-0 mt-1" (click)="removeChallenge(i)">
+                <i class="bi bi-x-lg me-1"></i>Remove challenge
+              </button>
+            </div>
+          }
+        </div>
+        <button type="button" class="btn btn-outline-primary btn-sm" (click)="addChallenge()">
+          <i class="bi bi-plus-lg me-1"></i>Add challenge
+        </button>
+
+        <div class="d-flex gap-2 mt-4">
+          <button type="submit" class="btn btn-primary" [disabled]="saving()">
+            @if (saving()) {
+              <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>
+            }
+            Save
+          </button>
+          <button type="button" class="btn btn-outline-secondary" (click)="cancel()" [disabled]="saving()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+}
+
+@if (loading()) {
+  <div class="text-center py-5"><span class="spinner-border text-primary" role="status"></span></div>
+} @else if (projects().length === 0) {
+  <div class="text-center text-muted py-5 border rounded-3 bg-white">No projects yet.</div>
+} @else {
+  <div class="list-group shadow-sm">
+    @for (project of projects(); track project.id) {
+      <div class="list-group-item d-flex justify-content-between align-items-start gap-3">
+        <div>
+          <div class="fw-semibold">
+            {{ project.title }}
+            @if (project.featured) {
+              <span class="badge bg-primary ms-1">Featured</span>
+            }
+          </div>
+          <div class="small text-muted">/projects/{{ project.slug }} &middot; order {{ project.displayOrder }}</div>
+        </div>
+        <div class="btn-group btn-group-sm">
+          <button type="button" class="btn btn-outline-secondary" (click)="startEdit(project)" aria-label="Edit project" title="Edit">
+            <i class="bi bi-pencil"></i>
+          </button>
+          <button type="button" class="btn btn-outline-danger" (click)="remove(project)" aria-label="Delete project" title="Delete">
+            <i class="bi bi-trash"></i>
+          </button>
+        </div>
+      </div>
+    }
+  </div>
+}

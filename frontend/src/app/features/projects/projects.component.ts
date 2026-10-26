@@ -7,7 +7,8 @@ import { Project } from '../../core/models/project.model';
 @Component({
   selector: 'app-projects',
   imports: [CommonModule, RouterLink],
-  templateUrl: './projects.component.html'
+  templateUrl: './projects.component.html',
+  styleUrl: './projects.component.css'
 })
 export class ProjectsComponent implements OnInit {
   private readonly portfolioService = inject(PortfolioService);
@@ -17,4 +18,3 @@ export class ProjectsComponent implements OnInit {
     this.portfolioService.getProjects().subscribe(data => this.projects.set(data));
   }
 }
-
