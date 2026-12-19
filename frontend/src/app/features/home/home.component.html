@@ -11,14 +11,14 @@
           Hi, I'm <span class="text-white">{{ profile()?.name || 'Mohamad Sadiy' }}</span>
         </h1>
         <h2 class="hero-role mb-4">
-          {{ profile()?.title || 'Software Developer' }}
+          {{ profile()?.title || 'Senior Software Developer' }}
         </h2>
         <div class="d-flex flex-wrap gap-2 mb-4">
-          <span class="tech-badge highlight"><i class="bi bi-filetype-java"></i> Java 25</span>
-          <span class="tech-badge highlight"><i class="bi bi-box-seam"></i> Spring Boot 4</span>
-          <span class="tech-badge highlight"><i class="bi bi-lightning-charge"></i> Angular 22</span>
-          <span class="tech-badge highlight"><i class="bi bi-database"></i> MySQL 8</span>
-          <span class="tech-badge"><i class="bi bi-gear"></i> REST APIs</span>
+          <span class="tech-badge highlight"><i class="bi bi-filetype-tsx"></i> TypeScript</span>
+          <span class="tech-badge highlight"><i class="bi bi-lightning-charge"></i> Angular</span>
+          <span class="tech-badge highlight"><i class="bi bi-braces"></i> React &amp; Vite</span>
+          <span class="tech-badge"><i class="bi bi-box-seam"></i> Spring Boot</span>
+          <span class="tech-badge"><i class="bi bi-database"></i> MySQL &amp; REST APIs</span>
         </div>
         <p class="hero-intro mb-4 col-xl-11">
           {{ profile()?.shortIntroduction }}
@@ -42,26 +42,26 @@
               <i class="bi bi-terminal fs-5 text-accent"></i>
             </div>
             <div>
-              <div class="fw-semibold text-white">Full-Stack Craftsmanship</div>
-              <div class="text-secondary small">Enterprise & Government Solutions</div>
+              <div class="fw-semibold text-white">Frontend Craftsmanship</div>
+              <div class="text-secondary small">UI Standardization &amp; Full-Stack Foundations</div>
             </div>
           </div>
           <ul class="list-unstyled mb-0 d-flex flex-column gap-3 text-secondary small">
             <li class="d-flex align-items-start gap-2">
               <i class="bi bi-check2 text-accent mt-1"></i>
-              <span>Decoupled REST API contracts & type-safe DTOs</span>
+              <span>UI standardization &amp; responsive layouts across multi-portal enterprise systems</span>
             </li>
             <li class="d-flex align-items-start gap-2">
               <i class="bi bi-check2 text-accent mt-1"></i>
-              <span>Spring Boot 4 backend on Java 25 runtime</span>
+              <span>Cross-module frontend troubleshooting &amp; Figma-to-production delivery</span>
             </li>
             <li class="d-flex align-items-start gap-2">
               <i class="bi bi-check2 text-accent mt-1"></i>
-              <span>Angular 22 standalone reactive architecture</span>
+              <span>Full-stack foundations in Java Spring Framework/Boot, PHP/Laravel &amp; MySQL</span>
             </li>
             <li class="d-flex align-items-start gap-2">
               <i class="bi bi-check2 text-accent mt-1"></i>
-              <span>National-scale enterprise & mission-critical reliability</span>
+              <span>AI-assisted engineering workflows (Claude AI, GitHub Copilot, Gemini Pro)</span>
             </li>
           </ul>
         </div>
@@ -77,7 +77,7 @@
       <div>
         <div class="section-label font-mono">01 // SELECTED WORK</div>
         <h3 class="section-title mb-1">Featured Project Case Study</h3>
-        <p class="section-subtitle mb-0">Practical demonstration of clean full-stack architecture</p>
+        <p class="section-subtitle mb-0">Practical demonstration of product craftsmanship and clean architecture</p>
       </div>
       <a routerLink="/projects" class="btn btn-subtle btn-sm">
         View All Projects <i class="bi bi-arrow-right ms-1"></i>
@@ -88,9 +88,11 @@
       <div class="surface-card p-4 p-md-5">
         <div class="row align-items-center g-4">
           <div class="col-lg-7">
-            <div class="d-flex align-items-center gap-2 mb-3">
-              <span class="tech-badge highlight">Featured • Project 1</span>
-              <span class="tech-badge">Full-Stack Application</span>
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+              <span class="tech-badge highlight">Featured Case Study</span>
+              @if (project.subtitle) {
+                <span class="tech-badge">{{ project.subtitle }}</span>
+              }
             </div>
             <h4 class="text-white fw-bold mb-3">{{ project.title }}</h4>
             <p class="text-secondary mb-4">{{ project.shortDescription }}</p>
@@ -106,6 +108,16 @@
               <a [routerLink]="['/projects', project.slug]" class="btn btn-accent">
                 Read Case Study <i class="bi bi-arrow-right ms-1"></i>
               </a>
+              @if (project.liveDemoUrl) {
+                <a [href]="project.liveDemoUrl" target="_blank" rel="noopener noreferrer" class="btn btn-surface">
+                  <i class="bi bi-box-arrow-up-right me-1"></i> Live Site
+                </a>
+              }
+              @if (project.docsUrl) {
+                <a [href]="project.docsUrl" target="_blank" rel="noopener noreferrer" class="btn btn-surface">
+                  <i class="bi bi-book me-1"></i> Docs / Help Site
+                </a>
+              }
               @if (project.githubUrl) {
                 <a [href]="project.githubUrl" target="_blank" rel="noopener noreferrer" class="btn btn-surface">
                   <i class="bi bi-github me-1"></i> Repository
@@ -116,11 +128,17 @@
           <div class="col-lg-5">
             <div class="code-preview">
               <div class="text-muted mb-2 font-mono">// High-Level Architecture Flow</div>
-              <div class="text-white fw-medium">Angular 22 (Client Browser)</div>
-              <div class="ps-3 text-secondary">↓ REST API (JSON / DTOs)</div>
-              <div class="text-accent fw-medium">Spring Boot 4 (Java 25)</div>
-              <div class="ps-3 text-secondary">↓ Controller → Service → Repository</div>
-              <div class="text-white fw-medium">MySQL 8 (Flyway Versioned Schema)</div>
+              @for (layer of project.architecture.layers; track layer.layer; let isLast = $last) {
+                <div class="fw-medium" [class.text-accent]="$first" [class.text-white]="!$first">
+                  {{ layer.layer }}
+                </div>
+                <div class="ps-3 text-secondary small">{{ layer.tech }}</div>
+                @if (!isLast) {
+                  <div class="ps-3 text-muted font-mono">↓</div>
+                }
+              } @empty {
+                <div class="text-secondary small">{{ project.architecture.summary }}</div>
+              }
             </div>
           </div>
         </div>

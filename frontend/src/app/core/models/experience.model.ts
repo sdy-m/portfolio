@@ -7,5 +7,6 @@ export interface Experience {
   responsibilities: string[];
   technologies: string[];
   displayOrder?: number;
+  category?: 'employment' | 'independent';
 }
 

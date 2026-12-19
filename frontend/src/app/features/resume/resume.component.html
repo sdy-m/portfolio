@@ -11,7 +11,7 @@
         <button (click)="printResume()" class="btn btn-surface btn-sm px-3">
           <i class="bi bi-printer me-2"></i>Print / Save as PDF
         </button>
-        <a href="data/sample-resume.pdf" download="Mohamad_Sadiy_Resume.pdf" class="btn btn-accent btn-sm px-3">
+        <a [href]="profile()?.resumeUrl || 'data/Mohamad_Sadiy_Senior_Frontend_Resume_2026.pdf'" download="Mohamad_Sadiy_Senior_Frontend_Resume_2026.pdf" class="btn btn-accent btn-sm px-3">
           <i class="bi bi-download me-2"></i>Download CV (PDF)
         </a>
       </div>
@@ -22,12 +22,19 @@
       <!-- Top Header -->
       <div class="resume-header border-bottom pb-4 mb-4">
         <h2 class="resume-name display-6 fw-bold mb-1">{{ profile()?.name || 'Mohamad Sadiy Bin Mohamed' }}</h2>
-        <div class="resume-title h5 font-mono text-accent mb-3">{{ profile()?.title || 'Software Developer' }}</div>
+        <div class="resume-title h5 font-mono text-accent mb-3">{{ profile()?.title || 'Senior Software Developer' }} | Frontend Architecture &amp; Full-Stack Delivery</div>
         <div class="d-flex flex-wrap gap-4 resume-contact small">
           <span><i class="bi bi-envelope me-1"></i> {{ profile()?.contact?.email }}</span>
           <span><i class="bi bi-geo-alt me-1"></i> {{ profile()?.contact?.location }}</span>
-          <span><i class="bi bi-linkedin me-1"></i> LinkedIn Profile</span>
-          <span><i class="bi bi-github me-1"></i> GitHub Profile</span>
+          <a [href]="profile()?.contact?.linkedin || 'https://linkedin.com'" target="_blank" rel="noopener noreferrer" class="text-reset text-decoration-none">
+            <i class="bi bi-linkedin me-1"></i> LinkedIn
+          </a>
+          <a [href]="profile()?.contact?.github || 'https://github.com/sdy-m'" target="_blank" rel="noopener noreferrer" class="text-reset text-decoration-none">
+            <i class="bi bi-github me-1"></i> GitHub
+          </a>
+          <a href="https://alur.sdyworks.com" target="_blank" rel="noopener noreferrer" class="text-reset text-decoration-none">
+            <i class="bi bi-box-arrow-up-right me-1"></i> Alur
+          </a>
         </div>
       </div>
 
@@ -37,7 +44,7 @@
           PROFESSIONAL SUMMARY
         </h4>
         <p class="resume-text small lh-base mb-0">
-          {{ profile()?.about?.bio }}
+          {{ profile()?.shortIntroduction }}
         </p>
       </section>
 
@@ -58,13 +65,13 @@
         </div>
       </section>
 
-      <!-- Work Experience -->
+      <!-- Employment History -->
       <section class="resume-section mb-4">
         <h4 class="resume-section-title font-mono fw-semibold border-bottom pb-2 mb-3">
-          PROFESSIONAL EXPERIENCE
+          EMPLOYMENT HISTORY
         </h4>
         <div class="d-flex flex-column gap-4">
-          @for (exp of experiences(); track exp.id) {
+          @for (exp of employmentHistory(); track exp.id) {
             <div class="resume-exp-item">
               <div class="d-flex justify-content-between align-items-baseline mb-1">
                 <div>
@@ -86,8 +93,38 @@
         </div>
       </section>
 
+      <!-- Independent Product & Freelance -->
+      @if (independentExperience().length > 0) {
+        <section class="resume-section mb-4">
+          <h4 class="resume-section-title font-mono fw-semibold border-bottom pb-2 mb-3">
+            INDEPENDENT PRODUCT &amp; FREELANCE
+          </h4>
+          <div class="d-flex flex-column gap-4">
+            @for (exp of independentExperience(); track exp.id) {
+              <div class="resume-exp-item">
+                <div class="d-flex justify-content-between align-items-baseline mb-1">
+                  <div>
+                    <strong class="resume-heading fs-6">{{ exp.position }}</strong>
+                    <span class="resume-subheading"> — {{ exp.company }}</span>
+                  </div>
+                  <span class="resume-meta font-mono small">{{ exp.period }}</span>
+                </div>
+                <ul class="resume-list small ps-3 mb-2">
+                  @for (resp of exp.responsibilities; track resp) {
+                    <li class="mb-1">{{ resp }}</li>
+                  }
+                </ul>
+                <div class="resume-meta small">
+                  <strong>Key Technologies:</strong> {{ exp.technologies.join(', ') }}
+                </div>
+              </div>
+            }
+          </div>
+        </section>
+      }
+
       <!-- Education -->
-      <section class="resume-section mb-4">
+      <section class="resume-section">
         <h4 class="resume-section-title font-mono fw-semibold border-bottom pb-2 mb-3">
           EDUCATION
         </h4>
@@ -97,26 +134,16 @@
               <strong class="resume-heading">Bachelor of Computer Science (Hons)</strong>
               <span class="resume-meta font-mono small">May 2014</span>
             </div>
-            <div class="resume-subheading small">Universiti Teknologi MARA (UiTM), Dungun, Terengganu (2011 – 2013)</div>
+            <div class="resume-subheading small">Universiti Teknologi MARA (UiTM) Dungun, Terengganu</div>
           </div>
           <div>
             <div class="d-flex justify-content-between align-items-baseline">
               <strong class="resume-heading">Diploma in Computer Science</strong>
-              <span class="resume-meta font-mono small">October 2011</span>
+              <span class="resume-meta font-mono small">Oct 2011</span>
             </div>
-            <div class="resume-subheading small">Universiti Teknologi MARA (UiTM), Machang, Kelantan (2008 – 2011)</div>
+            <div class="resume-subheading small">Universiti Teknologi MARA (UiTM) Machang, Kelantan</div>
           </div>
         </div>
-      </section>
-
-      <!-- References -->
-      <section class="resume-section">
-        <h4 class="resume-section-title font-mono fw-semibold border-bottom pb-2 mb-3">
-          REFERENCES
-        </h4>
-        <p class="resume-text small mb-0">
-          Professional references from Bestinet Sdn Bhd and Ingeniworks Sdn Bhd are available upon request.
-        </p>
       </section>
     </div>
   </div>

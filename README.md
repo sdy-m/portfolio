@@ -77,3 +77,37 @@ docker compose down
 ```
 
 To remove the database data as well, use `docker compose down -v`. This permanently deletes the local database volume.
+
+## Deploy to Cloudflare Pages (Free Tier)
+
+The `frontend/` application can also auto-deploy from GitHub (`sdy-m/portfolio`) to Cloudflare Pages on the free tier without running the Java/MySQL backend. In this mode (`build:cloudflare`), public portfolio pages read static JSON from `frontend/public/data/*.json`, the admin area is disabled, and `POST /api/contact` is handled by the Cloudflare Pages Function in [frontend/functions/api/contact.ts](frontend/functions/api/contact.ts).
+
+### 1. Cloudflare Pages project settings
+
+Connect `sdy-m/portfolio` in the Cloudflare Dashboard (**Workers & Pages -> Create -> Pages -> Connect to Git**) with:
+
+- **Root directory:** `frontend`
+- **Build command:** `npm run build:cloudflare`
+- **Build output directory:** `dist/frontend/browser`
+- **Build watch paths:** `frontend/**`
+- **Environment variable:** `NODE_VERSION` = `24`
+
+### 2. D1 database binding (`DB`)
+
+1. Create a Cloudflare D1 database (for example `portfolio-db`) in the Cloudflare Dashboard.
+2. Run the schema in [frontend/cloudflare/d1-schema.sql](frontend/cloudflare/d1-schema.sql) against the database (via the D1 Console or `wrangler d1 execute`).
+3. In your Pages project (**Settings -> Bindings**), bind the D1 database to variable name `DB` for both **Production** and **Preview**.
+
+### 3. Resend email forwarding & rate-limit variables
+
+Verify your domain (`sdyworks.com`) in Resend, then add these environment variables in your Pages project (**Settings -> Variables and Secrets**) for Production (and Preview if desired):
+
+- `RESEND_API_KEY` *(Secret)* — Resend API key
+- `CONTACT_NOTIFY_TO` — Destination email address for contact inquiries
+- `CONTACT_NOTIFY_FROM` — Verified sender address (e.g. `Portfolio Contact <contact@sdyworks.com>`)
+- `CONTACT_RATE_LIMIT_MAX` *(Optional, default `5`)* — Max contact submissions per IP per window
+- `CONTACT_RATE_LIMIT_WINDOW_MINUTES` *(Optional, default `60`)* — Rate-limit window in minutes
+
+### 4. Updating static portfolio content
+
+Edit the JSON files in `frontend/public/data/` (`profile.json`, `experiences.json`, `skills.json`, `projects.json`) and push to GitHub to trigger an automatic Cloudflare Pages deployment.

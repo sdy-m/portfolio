@@ -3,8 +3,11 @@ import { provideHttpClientTesting, HttpTestingController } from '@angular/common
 import { TestBed } from '@angular/core/testing';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { environment } from '../../../environments/environment';
+import { Experience } from '../models/experience.model';
 import { Profile } from '../models/profile.model';
-import { PortfolioService } from './portfolio.service';
+import { Project } from '../models/project.model';
+import { SkillCategory } from '../models/skill.model';
+import { PORTFOLIO_STATIC_CONTENT, PortfolioService } from './portfolio.service';
 
 describe('PortfolioService', () => {
   let service: PortfolioService;
@@ -79,5 +82,93 @@ describe('PortfolioService', () => {
 
     expect(result).toBeInstanceOf(HttpErrorResponse);
     expect(result?.status).toBe(500);
+  });
+});
+
+describe('PortfolioService (static content mode)', () => {
+  let service: PortfolioService;
+  let httpTestingController: HttpTestingController;
+
+  const project: Project = {
+    id: '1',
+    slug: 'developer-portfolio',
+    title: 'Developer Portfolio',
+    subtitle: 'Full-Stack Portfolio',
+    shortDescription: 'Static portfolio project.',
+    featured: true,
+    overview: 'Overview',
+    technologyStack: ['Angular 22'],
+    architecture: { summary: '', layers: [] },
+    mainFeatures: [],
+    technicalChallenges: [],
+    technicalDecisions: [],
+    lessonsLearned: [],
+    githubUrl: '',
+    liveDemoUrl: '',
+    displayOrder: 1
+  };
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        { provide: PORTFOLIO_STATIC_CONTENT, useValue: true }
+      ]
+    });
+    service = TestBed.inject(PortfolioService);
+    httpTestingController = TestBed.inject(HttpTestingController);
+  });
+
+  afterEach(() => httpTestingController.verify());
+
+  it('loads public profile, experiences, skills, and projects from static JSON assets', () => {
+    let profileResult: Profile | undefined;
+    let experiencesResult: Experience[] | undefined;
+    let skillsResult: SkillCategory[] | undefined;
+    let projectsResult: Project[] | undefined;
+
+    service.getProfile().subscribe(value => (profileResult = value));
+    service.getExperiences().subscribe(value => (experiencesResult = value));
+    service.getSkills().subscribe(value => (skillsResult = value));
+    service.getProjects().subscribe(value => (projectsResult = value));
+
+    httpTestingController.expectOne('/data/profile.json').flush({
+      name: 'Static Dev',
+      title: 'Developer',
+      tagline: '',
+      shortIntroduction: '',
+      about: {
+        currentRole: '',
+        experienceYears: '',
+        bio: '',
+        careerDirection: '',
+        currentlyLearning: [],
+        goals: []
+      },
+      contact: { email: '', location: '', github: '', linkedin: '' },
+      resumeUrl: ''
+    });
+    httpTestingController.expectOne('/data/experiences.json').flush([]);
+    httpTestingController.expectOne('/data/skills.json').flush([]);
+    httpTestingController.expectOne('/data/projects.json').flush([project]);
+
+    expect(profileResult?.name).toBe('Static Dev');
+    expect(experiencesResult).toEqual([]);
+    expect(skillsResult).toEqual([]);
+    expect(projectsResult).toEqual([project]);
+  });
+
+  it('resolves getProjectBySlug from static projects.json and returns undefined when missing', () => {
+    let found: Project | undefined;
+    let missing: Project | undefined = project;
+
+    service.getProjectBySlug('developer-portfolio').subscribe(value => (found = value));
+    httpTestingController.expectOne('/data/projects.json').flush([project]);
+    expect(found).toEqual(project);
+
+    service.getProjectBySlug('unknown-slug').subscribe(value => (missing = value));
+    httpTestingController.expectOne('/data/projects.json').flush([project]);
+    expect(missing).toBeUndefined();
   });
 });

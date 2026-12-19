@@ -88,6 +88,7 @@ public class AdminProjectService {
                 Text.trimAll(request.lessonsLearned()),
                 Text.trimToNull(request.githubUrl()),
                 Text.trimToNull(request.liveDemoUrl()),
+                Text.trimToNull(request.docsUrl()),
                 resolveTechnologies(request.technologyStack()));
     }
 

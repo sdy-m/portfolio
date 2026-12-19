@@ -40,13 +40,20 @@ describe('HomeComponent', () => {
     featured: true,
     overview: 'A case study.',
     technologyStack: ['Angular'],
-    architecture: { summary: '', layers: [] },
+    architecture: {
+      summary: 'Local-first client architecture.',
+      layers: [
+        { layer: 'Client UI', tech: 'React 19', details: 'Timeline UI' },
+        { layer: 'Local Storage', tech: 'Dexie.js', details: 'IndexedDB persistence' }
+      ]
+    },
     mainFeatures: [],
     technicalChallenges: [],
     technicalDecisions: [],
     lessonsLearned: [],
     githubUrl: '',
-    liveDemoUrl: ''
+    liveDemoUrl: 'https://alur.sdyworks.com',
+    docsUrl: 'https://help.alur.sdyworks.com'
   };
 
   const experiences: Experience[] = [];
@@ -76,5 +83,11 @@ describe('HomeComponent', () => {
     expect(fixture.nativeElement.querySelector('h2').textContent).toContain('Full-stack engineer');
     expect(fixture.nativeElement.textContent).toContain('A short introduction.');
     expect(fixture.nativeElement.textContent).toContain('Portfolio case study');
+    expect(fixture.nativeElement.textContent).toContain('Client UI');
+    expect(fixture.nativeElement.textContent).toContain('Dexie.js');
+    const liveLink = fixture.nativeElement.querySelector('a[href="https://alur.sdyworks.com"]');
+    expect(liveLink?.textContent).toContain('Live Site');
+    const docsLink = fixture.nativeElement.querySelector('a[href="https://help.alur.sdyworks.com"]');
+    expect(docsLink?.textContent).toContain('Docs / Help Site');
   });
 });

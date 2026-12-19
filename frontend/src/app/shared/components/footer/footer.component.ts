@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { environment } from '../../../../environments/environment';
 
 @Component({
   selector: 'app-footer',
@@ -9,4 +10,5 @@ import { RouterLink } from '@angular/router';
 })
 export class FooterComponent {
   readonly currentYear = new Date().getFullYear();
+  readonly adminEnabled = environment.adminEnabled;
 }

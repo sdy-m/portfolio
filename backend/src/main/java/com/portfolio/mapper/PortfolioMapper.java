@@ -101,6 +101,7 @@ public class PortfolioMapper {
                 List.copyOf(p.getLessonsLearned()),
                 p.getGithubUrl(),
                 p.getLiveUrl(),
+                p.getDocsUrl(),
                 p.getDisplayOrder());
     }
 }

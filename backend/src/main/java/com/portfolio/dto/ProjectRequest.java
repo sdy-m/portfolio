@@ -24,6 +24,7 @@ public record ProjectRequest(
         @NotNull @Size(max = 50) List<@NotBlank @Size(max = 1000) String> lessonsLearned,
         @Size(max = 255) @Pattern(regexp = UrlPatterns.HTTP_OR_RELATIVE) String githubUrl,
         @Size(max = 255) @Pattern(regexp = UrlPatterns.HTTP_OR_RELATIVE) String liveDemoUrl,
+        @Size(max = 255) @Pattern(regexp = UrlPatterns.HTTP_OR_RELATIVE) String docsUrl,
         @PositiveOrZero Integer displayOrder) {
 
     public record Architecture(

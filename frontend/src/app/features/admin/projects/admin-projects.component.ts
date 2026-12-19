@@ -44,6 +44,7 @@ export class AdminProjectsComponent implements OnInit {
     lessonsLearned: [''],
     githubUrl: ['', [Validators.maxLength(255), Validators.pattern(URL_PATTERN)]],
     liveDemoUrl: ['', [Validators.maxLength(255), Validators.pattern(URL_PATTERN)]],
+    docsUrl: ['', [Validators.maxLength(255), Validators.pattern(URL_PATTERN)]],
     displayOrder: this.fb.control<number | null>(null, [Validators.min(0)])
   });
 
@@ -118,6 +119,7 @@ export class AdminProjectsComponent implements OnInit {
       lessonsLearned: fromLines(v.lessonsLearned),
       githubUrl: v.githubUrl.trim(),
       liveDemoUrl: v.liveDemoUrl.trim(),
+      docsUrl: v.docsUrl.trim(),
       displayOrder: v.displayOrder
     };
     const id = this.editing();
@@ -185,6 +187,7 @@ export class AdminProjectsComponent implements OnInit {
       lessonsLearned: toLines(project?.lessonsLearned),
       githubUrl: project?.githubUrl ?? '',
       liveDemoUrl: project?.liveDemoUrl ?? '',
+      docsUrl: project?.docsUrl ?? '',
       displayOrder: project?.displayOrder ?? null
     });
     (project?.architecture?.layers ?? []).forEach(l => this.layers.push(this.layerGroup(l.layer, l.tech, l.details)));

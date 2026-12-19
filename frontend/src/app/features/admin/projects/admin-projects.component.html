@@ -59,14 +59,19 @@
               <label for="pr-featured" class="form-check-label small fw-semibold">Featured on home page</label>
             </div>
           </div>
-          <div class="col-md-6">
+          <div class="col-md-4">
             <label for="pr-github" class="form-label small fw-semibold">GitHub URL</label>
             <input id="pr-github" class="form-control" formControlName="githubUrl" [class.is-invalid]="isInvalid(form.controls.githubUrl)" />
             <div class="invalid-feedback">Enter an http(s) URL.</div>
           </div>
-          <div class="col-md-6">
+          <div class="col-md-4">
             <label for="pr-live" class="form-label small fw-semibold">Live demo URL</label>
             <input id="pr-live" class="form-control" formControlName="liveDemoUrl" [class.is-invalid]="isInvalid(form.controls.liveDemoUrl)" />
+            <div class="invalid-feedback">Enter an http(s) URL.</div>
+          </div>
+          <div class="col-md-4">
+            <label for="pr-docs" class="form-label small fw-semibold">Docs / Help URL</label>
+            <input id="pr-docs" class="form-control" formControlName="docsUrl" [class.is-invalid]="isInvalid(form.controls.docsUrl)" />
             <div class="invalid-feedback">Enter an http(s) URL.</div>
           </div>
         </div>

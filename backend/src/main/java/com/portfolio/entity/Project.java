@@ -62,6 +62,9 @@ public class Project {
     @Column(name = "live_url")
     private String liveUrl;
 
+    @Column(name = "docs_url")
+    private String docsUrl;
+
     @Column(name = "display_order")
     private int displayOrder;
 
@@ -86,7 +89,7 @@ public class Project {
             String overview, String architectureSummary, List<ArchitectureLayer> architectureLayers,
             List<String> mainFeatures, List<TechnicalChallenge> technicalChallenges,
             List<String> technicalDecisions, List<String> lessonsLearned, String githubUrl, String liveUrl,
-            List<Technology> technologies) {
+            String docsUrl, List<Technology> technologies) {
         this.slug = slug;
         this.title = title;
         this.subtitle = subtitle;
@@ -101,6 +104,7 @@ public class Project {
         this.lessonsLearned = new ArrayList<>(lessonsLearned);
         this.githubUrl = githubUrl;
         this.liveUrl = liveUrl;
+        this.docsUrl = docsUrl;
         this.technologies.clear();
         this.technologies.addAll(technologies);
     }
@@ -122,6 +126,7 @@ public class Project {
     public List<String> getLessonsLearned() { return lessonsLearned; }
     public String getGithubUrl() { return githubUrl; }
     public String getLiveUrl() { return liveUrl; }
+    public String getDocsUrl() { return docsUrl; }
     public int getDisplayOrder() { return displayOrder; }
     public List<Technology> getTechnologies() { return technologies; }
 }

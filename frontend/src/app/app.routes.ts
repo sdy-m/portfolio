@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { adminEnabledGuard } from './core/guards/admin-enabled.guard';
 import { authGuard } from './core/guards/auth.guard';
 
 export const routes: Routes = [
@@ -44,12 +45,13 @@ export const routes: Routes = [
   },
   {
     path: 'admin/login',
+    canActivate: [adminEnabledGuard],
     loadComponent: () => import('./features/admin/login/admin-login.component').then(m => m.AdminLoginComponent),
     title: 'Admin Login | Developer Portfolio'
   },
   {
     path: 'admin',
-    canActivate: [authGuard],
+    canActivate: [adminEnabledGuard, authGuard],
     loadComponent: () => import('./features/admin/layout/admin-layout.component').then(m => m.AdminLayoutComponent),
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'messages' },

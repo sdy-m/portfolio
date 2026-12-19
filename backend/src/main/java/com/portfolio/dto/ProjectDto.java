@@ -18,6 +18,7 @@ public record ProjectDto(
         List<String> lessonsLearned,
         String githubUrl,
         String liveDemoUrl,
+        String docsUrl,
         int displayOrder) {
 
     public record Architecture(String summary, List<Layer> layers) {

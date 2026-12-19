@@ -12,8 +12,10 @@
       <!-- Hero / Header -->
       <div class="border-bottom border-dark-subtle pb-4 mb-5">
         <div class="d-flex align-items-center gap-2 mb-3">
-          <span class="tech-badge font-mono">Project 0{{ p.id }} Case Study</span>
-          <span class="tech-badge highlight">Full-Stack Application</span>
+          <span class="tech-badge font-mono">Project 0{{ p.displayOrder || p.id }} Case Study</span>
+          @if (p.featured) {
+            <span class="tech-badge highlight">Featured</span>
+          }
         </div>
         <h1 class="display-6 fw-bold text-white mb-2">{{ p.title }}</h1>
         <p class="lead text-secondary mb-4">{{ p.subtitle }}</p>
@@ -27,6 +29,11 @@
           @if (p.liveDemoUrl) {
             <a [href]="p.liveDemoUrl" target="_blank" rel="noopener noreferrer" class="btn btn-accent px-4 py-2">
               <i class="bi bi-box-arrow-up-right me-2"></i>Live Demo
+            </a>
+          }
+          @if (p.docsUrl) {
+            <a [href]="p.docsUrl" target="_blank" rel="noopener noreferrer" class="btn btn-surface px-4 py-2">
+              <i class="bi bi-book me-2"></i>Docs / Help Site
             </a>
           }
         </div>
@@ -48,18 +55,20 @@
             <h2 class="h5 fw-semibold text-white mb-3">System Architecture & Flows</h2>
             <p class="text-secondary mb-4">{{ p.architecture.summary }}</p>
 
-            <div class="code-preview mb-4">
-              <div class="text-muted mb-2 font-mono">// System Architecture Flow</div>
-              <div class="text-white fw-medium">[Client Browser] Angular 22 (Standalone Components, Signals, RxJS)</div>
-              <div class="ps-3 text-secondary">│  HTTP REST Requests (JSON DTOs)</div>
-              <div class="ps-3 text-secondary">▼</div>
-              <div class="text-accent fw-medium">[Backend API] Spring Boot 4 & Java 25</div>
-              <div class="ps-3 text-secondary">│  Controller Layer (REST Endpoints & Validation)</div>
-              <div class="ps-3 text-secondary">│  Service Layer (Business Logic & Transactions)</div>
-              <div class="ps-3 text-secondary">│  Repository Layer (Spring Data JPA / Hibernate)</div>
-              <div class="ps-3 text-secondary">▼</div>
-              <div class="text-white fw-medium">[Persistence] MySQL 8 (Flyway Versioned Schema)</div>
-            </div>
+            @if (p.architecture.layers.length > 0) {
+              <div class="code-preview mb-4">
+                <div class="text-muted mb-2 font-mono">// System Architecture Flow</div>
+                @for (layer of p.architecture.layers; track layer.layer; let isLast = $last) {
+                  <div class="fw-medium" [class.text-accent]="$first" [class.text-white]="!$first">
+                    [{{ layer.layer }}] {{ layer.tech }}
+                  </div>
+                  @if (!isLast) {
+                    <div class="ps-3 text-secondary">│</div>
+                    <div class="ps-3 text-secondary">▼</div>
+                  }
+                }
+              </div>
+            }
 
             <div class="row g-3">
               @for (layer of p.architecture.layers; track layer.layer) {
@@ -159,15 +168,21 @@
               <div class="d-flex flex-column gap-3 small">
                 <div>
                   <span class="text-muted font-mono d-block mb-1">ROLE</span>
-                  <strong class="text-white">Sole Full-Stack Developer</strong>
+                  <strong class="text-white">Sole Developer & Architect</strong>
                 </div>
                 <div>
                   <span class="text-muted font-mono d-block mb-1">ARCHITECTURE</span>
-                  <strong class="text-white">Decoupled RESTful Single Page App</strong>
+                  <strong class="text-white">{{ p.architecture.summary }}</strong>
                 </div>
                 <div>
                   <span class="text-muted font-mono d-block mb-1">STATUS</span>
-                  <span class="tech-badge highlight">Production Baseline Complete</span>
+                  @if (p.slug === 'enterprise-multi-portal-ui') {
+                    <span class="tech-badge highlight">Production Enterprise Systems</span>
+                  } @else if (p.liveDemoUrl || p.slug === 'developer-portfolio') {
+                    <span class="tech-badge highlight">Live in Production</span>
+                  } @else {
+                    <span class="tech-badge highlight">Complete</span>
+                  }
                 </div>
               </div>
             </div>

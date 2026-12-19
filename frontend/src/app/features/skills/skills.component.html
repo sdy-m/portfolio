@@ -14,10 +14,11 @@
             <div class="d-flex align-items-center gap-3 mb-3">
               <div class="category-icon-box">
                 @switch (category.category) {
-                  @case ('Frontend') { <i class="bi bi-window-sidebar text-accent fs-5"></i> }
-                  @case ('Backend') { <i class="bi bi-hdd-network text-accent fs-5"></i> }
-                  @case ('Database') { <i class="bi bi-database text-accent fs-5"></i> }
-                  @case ('Tools & Environment') { <i class="bi bi-tools text-accent fs-5"></i> }
+                  @case ('Frontend (Core)') { <i class="bi bi-window-sidebar text-accent fs-5"></i> }
+                  @case ('Frontend (Recent Product)') { <i class="bi bi-lightning-charge text-accent fs-5"></i> }
+                  @case ('Backend & APIs') { <i class="bi bi-hdd-network text-accent fs-5"></i> }
+                  @case ('Databases & Tools') { <i class="bi bi-database text-accent fs-5"></i> }
+                  @case ('AI & Engineering Workflows') { <i class="bi bi-cpu text-accent fs-5"></i> }
                   @default { <i class="bi bi-layers text-accent fs-5"></i> }
                 }
               </div>

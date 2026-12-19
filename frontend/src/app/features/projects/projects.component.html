@@ -15,14 +15,13 @@
               <div class="col-lg-8">
                 <div class="d-flex align-items-center gap-2 mb-3">
                   <span class="tech-badge font-mono">
-                    Project 0{{ project.id }}
+                    Project 0{{ $index + 1 }}
                   </span>
                   @if (project.featured) {
                     <span class="tech-badge highlight">
                       <span class="highlight-dot"></span> Featured
                     </span>
                   }
-                  <span class="tech-badge">Full-Stack Application</span>
                 </div>
 
                 <h2 class="h3 fw-bold text-white mb-2">{{ project.title }}</h2>
@@ -39,6 +38,16 @@
                   <a [routerLink]="['/projects', project.slug]" class="btn btn-accent px-4 py-2">
                     Read Case Study <i class="bi bi-arrow-right ms-1"></i>
                   </a>
+                  @if (project.liveDemoUrl) {
+                    <a [href]="project.liveDemoUrl" target="_blank" rel="noopener noreferrer" class="btn btn-surface px-4 py-2">
+                      <i class="bi bi-box-arrow-up-right me-1"></i> Live Site
+                    </a>
+                  }
+                  @if (project.docsUrl) {
+                    <a [href]="project.docsUrl" target="_blank" rel="noopener noreferrer" class="btn btn-surface px-4 py-2">
+                      <i class="bi bi-book me-1"></i> Docs / Help Site
+                    </a>
+                  }
                   @if (project.githubUrl) {
                     <a [href]="project.githubUrl" target="_blank" rel="noopener noreferrer" class="btn btn-surface px-4 py-2">
                       <i class="bi bi-github me-1"></i> GitHub Repo
@@ -73,7 +82,7 @@
     <!-- Note about upcoming projects -->
     <div class="mt-5 p-4 rounded-3 elevated-card text-center text-muted small">
       <i class="bi bi-terminal text-accent me-2"></i>
-      Additional enterprise full-stack project case studies (Employee Management System & AI Admin Assistant) are in active planning.
+      More products under SDY Works and enterprise case studies will be added here as they ship.
     </div>
   </div>
 </div>

@@ -70,6 +70,7 @@ export interface ProjectPayload {
   lessonsLearned: string[];
   githubUrl: string;
   liveDemoUrl: string;
+  docsUrl?: string;
   displayOrder: number | null;
 }
 

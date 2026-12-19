@@ -12,9 +12,11 @@
       <div class="col-lg-7">
         <div class="narrative-section mb-5">
           <h2 class="h5 fw-semibold text-white mb-3">Professional Introduction</h2>
-          <p class="narrative-lead mb-0">
-            {{ profile()?.about?.bio }}
-          </p>
+          @for (paragraph of bioParagraphs(); track $index) {
+            <p [class]="$first ? 'narrative-lead mb-3' : ($last ? 'text-secondary mb-0' : 'text-secondary mb-3')">
+              {{ paragraph }}
+            </p>
+          }
         </div>
 
         <div class="narrative-section mb-5">
@@ -60,16 +62,16 @@
             </div>
             <div>
               <span class="text-muted font-mono d-block mb-1">EXPERIENCE</span>
-              <span class="text-white fw-medium">{{ profile()?.about?.experienceYears }} in Web Applications</span>
+              <span class="text-white fw-medium">{{ profile()?.about?.experienceYears }} years in Web Applications</span>
             </div>
             <div>
               <span class="text-muted font-mono d-block mb-1">PRIMARY STACK</span>
-              <span class="text-white fw-medium">Java, Spring Boot, Angular, MySQL</span>
+              <span class="text-white fw-medium">TypeScript, Angular, React, Java Spring, MySQL</span>
             </div>
             <div>
               <span class="text-muted font-mono d-block mb-1">STATUS</span>
               <span class="tech-badge highlight">
-                Open to Senior / Lead Opportunities
+                Open to Remote / Hybrid Senior Roles
               </span>
             </div>
           </div>

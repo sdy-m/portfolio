@@ -1,30 +1,30 @@
 {
   "name": "Mohamad Sadiy Bin Mohamed",
-  "title": "Software Developer",
-  "tagline": "Java | Spring Framework | Angular | MySQL | REST APIs",
-  "shortIntroduction": "Experienced Software Developer with over a decade of hands-on expertise building enterprise, government-scale, and community web applications. Skilled in modern full-stack development with Java, Spring, Angular, and relational databases.",
+  "title": "Senior Software Developer",
+  "tagline": "TypeScript | Angular | React & Vite | Bootstrap 5 | Java Spring | MySQL",
+  "shortIntroduction": "I build and standardize complex multi-portal enterprise web systems and local-first consumer apps. With 12+ years across TypeScript, Angular, React, and Java Spring Boot, I bridge clean UI architecture with dependable full-stack delivery.",
   "about": {
-    "currentRole": "Software Developer at Bestinet Sdn Bhd",
-    "experienceYears": "10+",
-    "bio": "I am a seasoned Software Developer with over 10 years of professional experience designing, building, and maintaining enterprise web applications and RESTful APIs. At Bestinet Sdn Bhd and previously at Ingeniworks, I have contributed to nationwide and government-critical platforms—including health screening systems for the Ministry of Health Malaysia (eCovid19, TAHSS), foreign workforce placement platforms (MiFPS for the Maldives, FWCMS), and disaster management systems for Telekom Malaysia and MCMC. I specialize in translating complex business requirements into intuitive UI/UX and resilient backend services using Java, Spring, Angular, and MySQL.",
-    "careerDirection": "Deepening enterprise architecture with modern Spring Boot 4, Java 25, and Angular 22, advancing cloud-native and scalable distributed systems.",
+    "currentRole": "Software Developer (Frontend Focus & UI Standardization) at Bestinet Sdn Bhd",
+    "experienceYears": "12+",
+    "bio": "I'm a Senior Software Developer with 12+ years of experience building enterprise web systems and consumer applications across Malaysia.\n\nAt Bestinet, I focus on frontend architecture, UI standardization, and cross-module troubleshooting across multi-portal government and enterprise platforms (Spring Boot, Thymeleaf, Angular, and Bootstrap 5). My strength sits at the intersection of design and engineering—turning Figma specs into consistent, responsive interfaces while having the full-stack background (Java Spring, PHP/Laravel, MySQL) to debug APIs, data flows, and integration bottlenecks directly.\n\nOutside of enterprise delivery, I design and ship independent local-first products under SDY Works—most recently Alur, an offline-first timeline journal built with React, TypeScript, Vite, Tailwind CSS, and Capacitor. Across both worlds, I integrate AI-assisted engineering workflows (Claude AI, GitHub Copilot, Gemini Pro) to accelerate refactoring, testing, and code quality without sacrificing architectural rigor.",
+    "careerDirection": "Targeting remote or hybrid Senior Frontend and Full-Stack roles where I can lead UI standardization, build resilient TypeScript (Angular/React) applications, and ship high-impact features alongside product and backend teams.",
     "currentlyLearning": [
-      "Spring Boot 4 & Java 25 modern LTS capabilities",
-      "Angular 22 standalone architecture & reactive signals",
-      "Cloud containerization with Docker & CI/CD automation",
-      "Database schema versioning with Flyway & performance tuning"
+      "React 19, Vite, Tailwind CSS & local-first web/PWA architecture (Alur)",
+      "Angular 22 standalone components, reactive signals & modern TypeScript",
+      "AI-assisted engineering workflows with Claude AI, GitHub Copilot & Gemini Pro",
+      "Cloudflare Pages, Workers/D1, Docker & modern Spring Boot 4 / Java 25"
     ],
     "goals": [
-      "Architect and deliver resilient, high-impact enterprise software systems",
-      "Apply clean domain-driven architecture and automated testing practices",
-      "Drive seamless collaboration between frontend UI/UX and backend API services"
+      "Drive consistent, responsive UI standardization across complex multi-portal enterprise systems",
+      "Bridge Figma design specs, frontend craftsmanship, and resilient backend REST APIs",
+      "Design, ship, and iterate on independent local-first consumer products under SDY Works"
     ]
   },
   "contact": {
     "email": "sadiymohd@gmail.com",
-    "location": "Cyberjaya / Selangor, Malaysia (Open to Remote & Hybrid)",
-    "github": "https://github.com",
+    "location": "Dengkil, Selangor, Malaysia | Open to Remote / Hybrid (Cyberjaya, Putrajaya, Klang Valley)",
+    "github": "https://github.com/sdy-m",
     "linkedin": "https://linkedin.com"
   },
-  "resumeUrl": "data/sample-resume.pdf"
+  "resumeUrl": "data/Mohamad_Sadiy_Senior_Frontend_Resume_2026.pdf"
 }

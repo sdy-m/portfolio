@@ -26,6 +26,14 @@ npm test
 npm run build
 ```
 
+To build the static Cloudflare Pages target (reads `/data/*.json` and routes `/api/contact` to `functions/api/contact.ts`), run:
+
+```powershell
+npm run build:cloudflare
+```
+
+See the root [README.md](../README.md#deploy-to-cloudflare-pages-free-tier) for Cloudflare Pages, D1, and Resend setup instructions.
+
 `npm test` runs once without watch mode. Tests cover portfolio API service behavior, home-page rendering, and contact-form validation/submission states.
 
 ## Code scaffolding
