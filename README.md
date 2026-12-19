@@ -1,4 +1,8 @@
-# portfolio
+# Developer Portfolio — Mohamad Sadiy
+
+**Live Site:** [https://portfolio.sdyworks.com](https://portfolio.sdyworks.com)
+
+A dual-target developer portfolio showcasing **Angular 22**, **Java 25 / Spring Boot 4**, **MySQL 8 (Flyway)**, and a **Cloudflare Pages + D1 + Resend** static/serverless deployment mode — featuring case studies for [Alur](https://alur.sdyworks.com), enterprise multi-portal UI standardization, and this application's architecture.
 
 ## Architecture
 
