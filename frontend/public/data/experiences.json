@@ -61,13 +61,14 @@
   {
     "id": "exp-sdyworks",
     "company": "SDY Works (Independent Product)",
-    "position": "Founder & Developer — Alur",
+    "position": "Founder & Developer — Alur & Lokal",
     "period": "2026 – Present",
     "location": "Remote / Selangor, Malaysia",
     "responsibilities": [
       "Architected, built, and shipped a local-first, cross-platform timeline journal and note-taking app (Web PWA & Android) using React, TypeScript, Vite, Tailwind CSS, TipTap, IndexedDB (Dexie.js), and Capacitor.",
       "Engineered offline-first persistence, optional PBKDF2/AES-256-GCM App Lock and encrypted backups (Web Crypto API), and zero-backend end-to-end encrypted Google Drive delta-sync, backed by Vitest automated tests.",
-      "Built and deployed a zero-JavaScript Astro documentation and trust hub (help.alur.sdyworks.com) on Cloudflare with strict CSP headers, prepared Google Play Store listings, and executed a 14-day Android closed beta using Gemini Pro for rapid UX iteration and documentation."
+      "Built and deployed a zero-JavaScript Astro documentation and trust hub (help.alur.sdyworks.com) on Cloudflare with strict CSP headers, prepared Google Play Store listings, and executed a 14-day Android closed beta using Gemini Pro for rapid UX iteration and documentation.",
+      "Built and shipped Lokal (lokal.sdyworks.com), an open-source, zero-upload browser file toolkit (React 19, TypeScript, Vite 8, Workbox PWA) for batch image compression with binary-search KB targeting, PDF merging, and EXIF/GPS scrubbing—deployed on Cloudflare Workers with strict CSP and Vitest CI."
     ],
     "technologies": [
       "React",
@@ -80,7 +81,7 @@
       "Capacitor",
       "Astro",
       "Vitest",
-      "Cloudflare Pages",
+      "Cloudflare Workers & Pages",
       "Gemini Pro"
     ],
     "displayOrder": 3,

@@ -89,6 +89,90 @@
   },
   {
     "id": "2",
+    "slug": "lokal",
+    "title": "Lokal — Zero-Upload Private File Toolkit",
+    "subtitle": "Offline-Ready Browser File Toolkit (Web & Mobile PWA)",
+    "shortDescription": "A zero-upload, offline-ready browser toolkit built with React 19, TypeScript, Vite 8, Tailwind CSS v4, and Workbox PWA — featuring batch image compression with exact-KB binary-search targeting, PDF merging with page-range extraction, and EXIF/GPS metadata scrubbing with zero third-party network requests.",
+    "featured": false,
+    "overview": "Lokal is a 100% client-side, zero-upload browser file toolkit engineered for sensitive everyday workflows—batch image compression and resizing, PDF merging with custom page ranges, and EXIF/GPS metadata scrubbing—without uploading files to remote servers. Deployed live on Cloudflare Workers Static Assets at https://lokal.sdyworks.com with strict CSP headers and open-sourced under MIT at https://github.com/sdy-m/lokal, it pairs self-hosted fonts and a locally bundled Web Worker with one-click synthetic demo files (including hand-built binary TIFF/EXIF GPS samples) and 19 Vitest unit tests in GitHub Actions CI.",
+    "technologyStack": [
+      "React 19",
+      "TypeScript",
+      "Vite 8",
+      "Tailwind CSS v4",
+      "Canvas / ImageBitmap API",
+      "Web Workers",
+      "pdf-lib",
+      "exifr",
+      "PWA (Workbox)",
+      "Cloudflare Workers Static Assets",
+      "Vitest",
+      "GitHub Actions CI"
+    ],
+    "architecture": {
+      "summary": "100% client-side, code-split browser architecture combining off-thread image compression, Canvas/ImageBitmap pixel pipelines, in-browser PDF assembly, and zero-external-request PWA caching.",
+      "layers": [
+        {
+          "layer": "Client UI & Code-Split Workspaces",
+          "tech": "React 19, TypeScript, Tailwind CSS v4, Vite 8",
+          "details": "Lazy-loaded Image Studio, PDF Merge, EXIF Scrub, and Privacy verification workspaces with keyboard-accessible before/after image comparison, accessible Move Up/Down PDF reordering, and strict ObjectURL lifecycle tracking."
+        },
+        {
+          "layer": "Media & Binary Processing Engines",
+          "tech": "Canvas / ImageBitmap API, Web Workers, pdf-lib, exifr, JSZip",
+          "details": "Adaptive 6-step binary-search compression for exact KB/MB budgets, sequential batch processing with explicit ImageBitmap disposal, two-pass EXIF verification, and an in-memory binary TIFF/EXIF APP1 JPEG generator for one-click demos."
+        },
+        {
+          "layer": "Privacy & Offline PWA Layer",
+          "tech": "Vite PWA (Workbox), @fontsource Self-Hosted Fonts, Local Worker Bundle",
+          "details": "Self-hosted Plus Jakarta Sans, Public Sans, and IBM Plex Mono fonts plus a locally bundled browser-image-compression worker script (eliminating hidden CDN fetches) precached by Workbox for full airplane-mode execution."
+        },
+        {
+          "layer": "Edge Delivery & Verification",
+          "tech": "Cloudflare Workers Static Assets, _headers CSP, Vitest, GitHub Actions CI",
+          "details": "Deployed at lokal.sdyworks.com with wrangler.jsonc SPA routing and strict CSP headers (connect-src 'self' blob: data:, frame-ancestors 'none'), backed by 19 Vitest unit tests including a real binary EXIF APP1 round-trip test."
+        }
+      ]
+    },
+    "mainFeatures": [
+      "Batch image compression, resizing (exact pixels, scale %, contain/cover/stretch), and JPEG/PNG/WebP conversion with interactive before/after split comparison and ZIP export",
+      "Target File Size Mode using adaptive binary search over lossy quality (and proportional downscaling only when needed) to hit strict KB/MB upload limits",
+      "Client-side PDF merging with drag-and-drop plus accessible Move Up/Down reordering, custom page-range parsing (e.g. 1-3, 5), and author/creator metadata stripping",
+      "Forensic EXIF & GPS metadata auditor flagging exposed coordinates, followed by Canvas pixel scrubbing and a real second-pass exifr verification confirming 0 remaining tags",
+      "One-click built-in demo loaders that synthesize sample PDFs and hand-crafted binary TIFF/EXIF APP1 JPEGs with real GPS coordinates directly in memory",
+      "True zero-external-request offline PWA with self-hosted fonts, locally bundled Web Worker script, and strict edge-enforced CSP headers"
+    ],
+    "technicalChallenges": [
+      {
+        "challenge": "Hitting strict user-defined upload size caps (e.g. 100 KB or 200 KB) without blindly crushing image quality or shrinking dimensions unnecessarily.",
+        "solution": "Implemented a 6-step binary search between quality 0.12 and 0.92 at full resolution to find the highest visual quality under the byte budget, falling back to proportional sqrt(target/actual) downscaling only when minimum lossy quality still exceeds the cap."
+      },
+      {
+        "challenge": "Guaranteeing genuinely zero third-party network requests in DevTools and full offline Web Worker execution—even when libraries hide default CDN URLs.",
+        "solution": "Audited runtime requests and discovered browser-image-compression defaulted its worker libURL to cdn.jsdelivr.net; bundled the worker script locally via Vite ?url, self-hosted all typography via @fontsource, and enforced strict CSP headers in public/_headers."
+      },
+      {
+        "challenge": "Preventing heavy binary libraries (pdf-lib, exifr, jszip) from bloating initial load or causing browser memory leaks during batch file processing.",
+        "solution": "Code-split non-default workspaces with React.lazy and dynamic imports—cutting the initial JS chunk from 951 kB to 327 kB (70% smaller gzipped)—while processing batches sequentially, disposing ImageBitmap instances in finally blocks, and revoking every Blob ObjectURL on removal or unmount."
+      }
+    ],
+    "technicalDecisions": [
+      "Chose Canvas pixel redraw + second-pass exifr verification for v1 EXIF scrubbing to guarantee 100% removal of EXIF, GPS, IPTC, XMP, and thumbnails with zero parser leak risk, documenting lossless JPEG APP1/APP13 segment stripping as the v2 upgrade.",
+      "Bundled all fonts and the compression Web Worker script as first-party static assets so the app remains verifiable under strict CSP and fully functional in airplane mode.",
+      "Synthesized binary TIFF/EXIF demo JPEGs and PDFs in memory so recruiters and users can test every workflow in one click without uploading personal files.",
+      "Protected pure parsing, dimension calculation, formatting, and binary EXIF round-trip invariants with 19 Vitest unit tests and GitHub Actions CI."
+    ],
+    "lessonsLearned": [
+      "Auditing third-party library internals is essential for strict privacy claims—default CDN worker fallbacks and external font stylesheets silently break offline mode and zero-network guarantees unless explicitly bundled.",
+      "Passing ArrayBuffer rather than Blob to exifr.parse() keeps EXIF inspection compatible across both browser runtimes and Node-based Vitest suites without needing DOM polyfills."
+    ],
+    "githubUrl": "https://github.com/sdy-m/lokal",
+    "liveDemoUrl": "https://lokal.sdyworks.com",
+    "docsUrl": "",
+    "displayOrder": 2
+  },
+  {
+    "id": "3",
     "slug": "enterprise-multi-portal-ui",
     "title": "Enterprise Multi-Portal UI Standardization",
     "subtitle": "Cross-Portal Frontend Architecture & UI Standardization (Bestinet Enterprise Systems)",
@@ -161,10 +245,10 @@
     "githubUrl": "",
     "liveDemoUrl": "",
     "docsUrl": "",
-    "displayOrder": 2
+    "displayOrder": 3
   },
   {
-    "id": "3",
+    "id": "4",
     "slug": "developer-portfolio",
     "title": "Developer Portfolio (This Project)",
     "subtitle": "Full-Stack Portfolio Application with Clean Architecture",
@@ -240,6 +324,6 @@
     "githubUrl": "https://github.com/sdy-m/portfolio",
     "liveDemoUrl": "",
     "docsUrl": "",
-    "displayOrder": 3
+    "displayOrder": 4
   }
 ]
